@@ -1,0 +1,134 @@
+#import "@preview/lambda-notes:0.1.0": *
+
+#set text(font: "Roboto", size: 11pt)
+
+#show: lambda-notes.with(
+  title: align(center)[
+    #set text(fill: rgb("#621360")) // The actual hex value of the UoP brand!
+    // See: https://vectorlogo.es/wp-content/uploads/2020/01/university-of-portsmouth-style-guide.pdf
+    #text(28pt, weight: "bold")[Programming Systems For Games]
+    #v(-0.6em)
+    #text(12pt, weight: "bold")[CT6PSGAM | M34772 | Level 6]
+    #v(1em)
+    #align(center)[
+      #block(width: 50%)[
+        #set text(size: 12pt, fill: black)
+
+        #show table.cell.where(x: 0): set text(weight: "bold")
+        #show table.cell.where(x: 1): set text(weight: "light")
+        
+        #table(
+          columns: (1fr, 1fr),
+          fill: none,
+          stroke: none,
+          inset: 4pt,
+          align: (left, right),
+          [Artefact Title], [TREMBLE],
+          [Author], [Matt Ware],
+          [Student ID], [UP2193347],
+        )
+      ]
+    ]
+  ],
+  color: black,
+  show-outline: true,
+  chapter-label: "section",
+)
+
+
+
+= Introduction
+
+== The Artefact
+
+== Context and Background Research
+
+= Analysis
+
+== Requirements
+
+== Rationale
+
+== Implementation
+
+= Reflection
+
+== Behaviour and Results
+
+== Problems, Limitations, and Edge Cases
+
+== Alternatives, Improvements, and Future Directions
+
+== Personal Performance
+
+= Conclusion
+
+= Bibliography
+
+// Disable title on the bibliography as it does not correctly increment the chapter counter.
+#bibliography("refs.bib", full: true, style: "apa", title: none)
+
+= Old Template
+
+== Introduction
+
+These are example notes generated from the *lambda-notes* template. They show off
+headings, notes, callouts, tables, code, algorithms, and cross-references.
+
+Jump ahead to the @sorting section, or check out an external link like
+#link("https://typst.app")[the Typst website].
+
+#note[
+  This is a plain *note* block — use it for asides that don't need a color.
+]
+
+#callout(title: "Tip", color: green)[
+  Use `callout` with a `color` and an optional `title` to highlight tips,
+  warnings, or definitions.
+]
+
+#callout(title: "Definition", color: orange)[
+  A *graph* is a pair $(V, E)$ of vertices and edges.
+]
+
+=== Comparing approaches
+
+#table(
+  columns: 3,
+  [*Approach*], [*Time*], [*Space*],
+  [Brute force], [$O(n^2)$], [$O(1)$],
+  [Divide & conquer], [$O(n log n)$], [$O(n)$],
+  [Dynamic programming], [$O(n)$], [$O(n)$],
+)
+
+```python
+def fibonacci(n: int) -> int:
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+```
+
+== Sorting algorithms <sorting>
+
+=== Heapsort
+
+#algorithm-figure(
+  "Heapsort",
+  {
+    Procedure(
+      "HEAPSORT",
+      ("A", "n"),
+      {
+        Call("BUILD-MAX-HEAP", [A, n])
+        For($i=n "DOWNTO" 2$, {
+          Comment[Exchange $A[1]$ with $A[i]$]
+          Assign[A.heap-size][A.heap.size-1]
+          Call("MAX-HEAPIFY", [A, 1])
+        })
+      },
+    )
+  },
+)
+
+Heapsort runs in $O(n log n)$ time on a sorted array of size $n$.
