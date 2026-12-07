@@ -95,28 +95,27 @@ iteration for entity updating and rendering.
 
 Multiplayer networking is a complex problem, and there are many approaches to
 solving it. At the lowest level, the game interacts directly with network
-sockets, and sends and receives raw packets @armitage_networking_2006. Nowadays,
-most games use a higher-level networking library that is tied to the platform
-that they are publishing to, such as Steamworks @valve_corporation_steam_nodate.
-The Steamworks SDK provides high-level infrastructure for establishing P2P
-sessions between players (meaning there is no need for a dedicated server), and
-sending messages between players.
+sockets, and sends and receives raw packets @armitage_networking_2006. A simpler
+option is to use a higher-level networking library, such as Steamworks
+@valve_corporation_steam_nodate, which provides infrastructure for establishing
+P2P sessions between players (meaning there is no need for a dedicated server),
+and sending messages between players.
 
 Sending messages is only part of the problem; the game must also determine what
-data to send, and to who. Some engines may require the developer to write bespoke
-networking code for each entity, to define exactly what needs to be sent, and
-how to handle incoming messages. This hurts iteration speed, and is prone to
-bugs. Unreal Engine implements a more sophisticated system; the engine
-introspects the objects in the world, and automatically generates code to
-replicate their state over the network.
+data to send, and to who. Some engines may require the developer to write
+bespoke networking code for each entity, to define exactly what needs to be
+sent, and how to handle incoming messages. Unreal Engine implements a more
+sophisticated system; the engine introspects the objects in the world, and
+automatically generates code to replicate their state over the network
+@epic_games_networking_2026.
 
 While C++ is standard for game development, it only recently gained support for
 introspection at compile time @childers_reflection_2025. Unreal Engine
-implements Unreal Header Tool @epic_games_unreal_nodate to address this, which
+implements Unreal Header Tool @epic_games_unreal_2026 to address this, which
 parses C++ header files to generate introspection data for the defined types.
-Jai @thekla_inc_jai_2025 is a closed beta programming language designed for game
+Jai @thekla_inc_jai_2025 is a programming language designed for game
 development; while it is comparable to C, it has extremely powerful
-metaprogramming abilities @balbaert_way_2026. 
+metaprogramming abilities @balbaert_way_2026.
 
 = Analysis
 
