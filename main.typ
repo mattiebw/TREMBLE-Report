@@ -72,16 +72,19 @@ changes to the metadata.
 
 (TODO: Discuss authoring tools, how do we make levels)
 
-(TODO: Entity systems, discuss heavy polymorphism being bad for cache locality;
-we don't necessarily need ECS, and can address most of the problems with fat
-structs)
-
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from at some point
 @gregory_game_2018. All entities in the world can then be stored in a single
 array of Entity pointers, which allows for easy iteration and management.
-However, it has poor cache locality and leads to heap fragmentation, as entities
-are not contiguously allocated in memory @nystrom_game_2014.
+However, it has poor cache locality, leading to high CPU cache misses, and leads
+to heap fragmentation, as entities are not contiguously allocated in memory
+@fabian_data-oriented_2018.
+
+#cite(<nystrom_game_2014>, form: "prose") and #cite(<acton_data-oriented_2014>,
+form: "prose") discuss an alternative approach; entity data is instead stored
+in contiguous arrays, with entities being represented as indices into these
+arrays. This maximises cache density, massively improving throughput during
+iteration for entity updating and rendering.
 
 (TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away
 so entity code doesn't have to call OpenGL directly)
