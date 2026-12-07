@@ -113,15 +113,16 @@ development, with powerful metaprogramming abilities @balbaert_way_2026.
 
 == Requirements
 
-The asset system must have a smooth developer experience; adding a new asset
-should be as simple as adding a new source file to the Content folder. The
-system should then cook the assets to a runtime format only if they have
-changed, and the game should load them quickly at runtime.
+Adding a new asset should be as simple as adding a new source file to the
+Content folder. The system should then cook the assets to a runtime format only
+if they have changed, improving compile times, and the game should load them
+quickly at runtime.
 
 The entity system must be cache efficient, and allow for easy iteration over all
-entities, addressing poor runtime performance. Adding new entity types should be simple and free of boilerplate, and
-the entity declaration should be a single source of truth across the games
-internals, the network, and the level editor.
+entities, addressing poor runtime performance. Adding new entity types should be
+simple and free of boilerplate, and the entity declaration should be a single
+source of truth across the games internals, the network, and the level editor,
+addressing the poor developer experience from significant boilerplate.
 
 The multiplayer functionality should not require complex setup like a dedicated
 server or port forwarding. The replication of entities across clients should be
@@ -134,6 +135,8 @@ Rationale for Jai: Types can be introspected at both compile time and
 runtime, and code can be generated at compile time. With these features, we can
 implement a system similar to Unreal Header Tool, without having to implement a
 custom parser.
+
+Jai was chosen for implementation due to its powerful metaprogramming functionality, and suitability for data-oriented programming. 
 
 == Implementation
 
