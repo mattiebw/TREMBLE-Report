@@ -110,6 +110,8 @@ so entity code doesn't have to call OpenGL directly)
 developer experience and is bug prone. Use Unreal Engine as an example of a good
 replication system. Discuss Unreal Header Tool.)
 
+Multiplayer networking is a complex problem, and there are many approaches to solving it. At the lowest level, the game interacts directly with network sockets, and sends and receives raw packets @armitage_networking_2006.
+
 While C++ is standard for game development, it lacks features that game
 developers benefit from, especially in respect to introspection at compile time
 and runtime. Jai @thekla_inc_jai_2025 is a closed beta programming language
