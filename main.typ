@@ -146,6 +146,10 @@ in trying out the language.
 
 == Behaviour and Results
 
+TODO: Compare load times of uncooked assets vs cooked assets (can compare cook
+times to runtime load times, with caveat that cooking is run as bytecode, not
+optimised machine code)
+
 == Problems, Limitations, and Edge Cases
 
 Depending on Steam for networking made testing difficult, as each client
@@ -154,11 +158,11 @@ running on the same machine cannot connect to each other. I was able to mitigate
 this by running a second instance in a virtual machine, but this limited
 performance, as the VM didn't have access to the GPU.
 
+TODO: Clock desync
+
 If an asset references another, it is not rebuilt when the referenced asset is,
 as the system only cares if the source file has changed. A more robust solution
 would track dependencies as well, and take them into account.
-
-TODO: No anticheat
 
 == Alternatives, Improvements, and Future Directions
 
@@ -166,6 +170,8 @@ Instead of relying solely on Steam for networking, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
 implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
+
+TODO: No anticheat, describe basic anticheat based on research
 
 == Personal Performance
 
