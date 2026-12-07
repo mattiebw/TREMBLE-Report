@@ -78,11 +78,10 @@ knowledge to work on, so designing them shouldn't involve writing code. The
 tooling for creating them should exist outside of the games codebase.
 
 Modern engines like Source 2 provide tools such as Hammer
-@valve_corporation_hammer_2015, which allow designers to author levels visually.
-Hammer provides advanced mesh editing capabilities, allowing designers to
-produce arbitrary 3D geometry for their levels. While these tools are extremely
+@valve_corporation_hammer_2015, which allow designers to author levels visually
+using advanced mesh editing capabilities. While these tools are extremely
 powerful, their complexity makes them difficult to implement, and specific
-implementations like Hammer are too closely tied to their engine to be reused.
+implementations like this are too closely tied to their engine to be reused.
 
 
 
