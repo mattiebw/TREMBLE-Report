@@ -113,7 +113,10 @@ development, with powerful metaprogramming abilities @balbaert_way_2026.
 
 == Requirements
 
-The asset system must have a smooth developer experience; adding a new asset should be as simple as adding a new source file to the Content folder. The system should then 
+The asset system must have a smooth developer experience; adding a new asset
+should be as simple as adding a new source file to the Content folder. The
+system should then cook the assets to a runtime format only if they have
+changed, and the game should load them quickly at runtime.
 
 == Rationale
 
@@ -130,7 +133,9 @@ custom parser.
 
 == Problems, Limitations, and Edge Cases
 
-If an asset references another, it is not rebuilt when the referenced asset is, as the system only cares if the source file has changed.
+If an asset references another, it is not rebuilt when the referenced asset is,
+as the system only cares if the source file has changed. A more robust solution
+would track dependencies as well, and take them into account.
 
 == Alternatives, Improvements, and Future Directions
 
