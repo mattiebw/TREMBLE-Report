@@ -74,6 +74,11 @@ changes to the metadata.
 we don't necessarily need ECS, and can address most of the problems with fat
 structs)
 
+One common implementation of an entity system is heavy polymorphism, where there
+is a base entity class that all entities inherit from at some point
+@gregory_game_2018. All entities in the world can then be stored in a single
+array of Entity pointers.
+
 (TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away
 so entity code doesn't have to call OpenGL directly)
 
