@@ -47,13 +47,16 @@ asset authoring and management, entity management, and networking.
 
 It utilises compile-time execution and code generation to implement integration between the
 codebase and third-party tooling, and implement a custom network replication system to achieve
-expressive, no-boilerplate code expected from higher-level languages in a low-level, systems language.
+expressive, no-boilerplate code expected from higher-level languages in a systems language.
 
 == Context and Background Research
 
 (TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime)
 
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
+
+(TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away so entity code
+doesn't have to call OpenGL directly)
 
 (TODO: Replication, discuss how writing bespoke networking code is poor developer experience and is bug prone. Use Unreal Engine as an example of a good replication system. Discuss Unreal Header Tool.)
 
