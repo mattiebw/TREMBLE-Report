@@ -40,32 +40,42 @@
 
 == The Artefact and Problem
 
-TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai programming language, integrating SDL3, OpenGL, Steamworks, and Box3D.
+TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
+programming language, integrating SDL3, OpenGL, Steamworks, and Box3D.
 
-The artefact aims to address the core systems required to implement a multiplayer FPS game: rendering,
-asset authoring and management, entity management, and networking.
+The artefact aims to address the core systems required to implement a
+multiplayer FPS game: rendering, asset authoring and management, entity
+management, and networking.
 
-It utilises compile-time execution and code generation to implement integration between the
-codebase and third-party tooling, and implement a custom network replication system to achieve
-expressive, no-boilerplate code expected from higher-level languages in a systems language.
+It utilises compile-time execution and code generation to implement integration
+between the codebase and third-party tooling, and implement a custom network
+replication system to achieve expressive, no-boilerplate code expected from
+higher-level languages in a systems language.
 
 == Context and Background Research
 
-(TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime. Discuss
-the need for metadata. Discuss a preference for diffable formats.)
+(TODO: Asset systems, discuss engines loading raw assets, which can be slow at
+runtime. Discuss the need for metadata. Discuss a preference for diffable
+formats.)
 
-Every game has assets: the models, textures, levels, and shaders that make up the game. These assets are 
-often authored in external tools, and then imported. This process can be slow; the "raw", interchange files are 
-generally large, and contain much more information than is needed at runtime.
+Every game has assets: the models, textures, levels, and shaders that make up
+the game. These assets are often authored in external tools, and then imported.
+This process can be slow; the "raw", interchange files are generally large, as
+they contain much more information than is needed at runtime. @gregory_game_2018
 
-(TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
+(TODO: Entity systems, discuss heavy polymorphism being bad for cache locality;
+we don't necessarily need ECS, and can address most of the problems with fat
+structs)
 
-(TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away so entity code
-doesn't have to call OpenGL directly)
+(TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away
+so entity code doesn't have to call OpenGL directly)
 
-(TODO: Replication, discuss how writing bespoke networking code is poor developer experience and is bug prone. Use Unreal Engine as an example of a good replication system. Discuss Unreal Header Tool.)
+(TODO: Replication, discuss how writing bespoke networking code is poor
+developer experience and is bug prone. Use Unreal Engine as an example of a good
+replication system. Discuss Unreal Header Tool.)
 
-(TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming abilities)
+(TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming
+abilities)
 
 = Analysis
 
