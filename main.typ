@@ -63,6 +63,9 @@ the game. These assets are often authored in external tools, and then imported.
 This process can be slow; the "raw", interchange files are generally large, as
 they contain much more information than is needed at runtime. @gregory_game_2018
 
+Modern game engines such as Unreal Engine @epic_games_unreal_2024 implement
+asset pipelines that convert raw assets into optimized formats for runtime use.
+
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality;
 we don't necessarily need ECS, and can address most of the problems with fat
 structs)
