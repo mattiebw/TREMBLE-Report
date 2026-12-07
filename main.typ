@@ -83,7 +83,10 @@ replication system. Discuss Unreal Header Tool.)
 
 While C++ is standard for game development, it lacks features that game
 developers benefit from, especially in respect to introspection at compile time
-and runtime. Jai @thekla_inc_jai_2025 
+and runtime. Jai @thekla_inc_jai_2025 is a closed beta programming language
+designed for game development; while it is comparable to C, it has extremely
+powerful metaprogramming abilities. Types can be introspected at both compile
+time and runtime, and code can be generated at compile time.
 
 = Analysis
 
