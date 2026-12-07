@@ -26,6 +26,7 @@
           [Artefact Title], [TREMBLE],
           [Author], [Matt Ware],
           [Student ID], [UP2193347],
+          [Word Count], [0],
         )
       ]
     ]
@@ -35,11 +36,14 @@
   chapter-label: "section",
 )
 
-
-
 = Introduction
 
-== The Artefact
+== The Artefact and Problem
+
+TREMBLE is a basic multiplayer FPS game, written from scratch without an engine.
+Writing a game without an engine requires building a lot of systems from scratch;
+rendering, asset loading, entity management, and networking are the ones I'll be
+focusing on in this artefact.
 
 == Context and Background Research
 
