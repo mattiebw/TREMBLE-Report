@@ -45,12 +45,11 @@ programming language.
 
 Previous projects I have developed have had poor loading and runtime
 performance. To address this, TREMBLE implements a custom compile-time asset
-pipeline, and a cache-efficient entity system. Games written in systems
-languages can have poor developer experience due to significant boilerplate
-requirements, especially in regards to adding and networking new entity types.
-To address this, TREMBLE implements a codegen-backed entity system optimised for
-cache efficiency, and a host-authoritative peer-to-peer networking system that
-automatically replicates the world state to clients.
+pipeline, and a cache-efficient entity system. Games written from scratch in
+systems languages can have poor developer experience due to significant
+boilerplate requirements. To address this, TREMBLE implements a
+host-authoritative peer-to-peer networking system that automatically replicates
+the world state to clients, and supports third-party level editing tools.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -119,7 +118,10 @@ should be as simple as adding a new source file to the Content folder. The
 system should then cook the assets to a runtime format only if they have
 changed, and the game should load them quickly at runtime.
 
-The entity system must be cache efficient, and allow for easy iteration over all entities. Adding new entity types should be simple and free of boilerplate.
+The entity system must be cache efficient, and allow for easy iteration over all
+entities. Adding new entity types should be simple and free of boilerplate, and
+the entity declaration should be a single source of truth across the games
+internals, the network, and the level editor.
 
 == Rationale
 
