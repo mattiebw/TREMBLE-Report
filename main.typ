@@ -54,6 +54,10 @@ expressive, no-boilerplate code expected from higher-level languages in a system
 (TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime. Discuss
 the need for metadata. Discuss a preference for diffable formats.)
 
+Every game has assets: the models, textures, levels, and shaders that make up the game. These assets are 
+often authored in external tools, and then imported. This process can be slow; the "raw", interchange files are 
+generally large, and contain much more information than is needed at runtime.
+
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
 
 (TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away so entity code
