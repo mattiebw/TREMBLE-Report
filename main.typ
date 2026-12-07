@@ -136,10 +136,10 @@ functionality, suitability for data-oriented programming, and a genuine interest
 in trying out the language. While C++ does have introspection features as of
 C++26, they are not yet implemented by MSVC
 @cppreferencecom_contributors_c26_2026. With C++, I would either have had to
-implement a complex custom parser, or resorted to a more manual approach, which
-would not have met my requirements for developer experience. Languages like C\#
-have reflection, but it is harder to match the performance of a systems
-language.
+implement a complex custom parser like UHT, or resorted to a more manual
+approach like macros or a separate entity definition format, which would not
+have met my requirements for developer experience. Languages like C\# have
+reflection, but it is harder to match the performance of a systems language.
 
 == Implementation
 
@@ -150,6 +150,10 @@ language.
 TODO: Compare load times of uncooked assets vs cooked assets (can compare cook
 times to runtime load times, with caveat that cooking is run as bytecode, not
 optimised machine code)
+
+TODO: Show off smooth motion of entities
+
+TODO: Demonstrate developer experience of adding the jump pad
 
 == Problems, Limitations, and Edge Cases
 
@@ -175,6 +179,8 @@ connection), or other platforms like Epic Online Services @epic_games_epic_2026.
 TODO: No anticheat, describe basic anticheat based on research
 
 == Personal Performance
+
+TODO: Jai was interesting but lacks ecosystem and docs
 
 = Conclusion
 
