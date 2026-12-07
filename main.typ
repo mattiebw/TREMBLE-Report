@@ -72,6 +72,8 @@ changes to the metadata.
 
 (TODO: Discuss authoring tools, how do we make levels)
 
+#cite(<bilas_data-driven_2002>, form: "prose") discusses the need for data-driven authoring workflows. 
+
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from at some point
 @gregory_game_2018. All entities in the world can then be stored in a single
