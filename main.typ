@@ -38,7 +38,7 @@
 
 = Introduction
 
-== The Artefact and Problem
+== Artefact and Problem
 
 TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
 programming language.
@@ -46,8 +46,9 @@ programming language.
 The artefact aims to address some of the core systems required to implement a
 multiplayer FPS game: asset authoring and management, entity management, and
 networking. It implements a custom compile-time asset pipeline, a codegen-backed
-entity system optimised for cache efficiency, and a peer-to-peer networking
-system that automatically replicates the world state to clients.
+entity system optimised for cache efficiency, and a host-authoritative
+peer-to-peer networking system that automatically replicates the world state to
+clients.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -64,10 +65,10 @@ shouldn't involve writing code. The tooling for creating them should exist
 outside of the game's codebase.
 
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
-file format for representing game levels @noauthor_map_2024, as well as the FGD
-file format @noauthor_fgd_nodate, for representing what entity types exist, and
-the data they have. The formats are generalised enough that they saw continued
-use, including support for modern game engines like Godot
+file format for representing game levels @robert_yang_map_2024, as well as the
+FGD file format @robert_yang_fgd_nodate, for representing what entity types
+exist, and the data they have. The formats are generalised enough that they saw
+continued use, including support for modern game engines like Godot
 @crawford_funcgodot_2026 and editors such as TrenchBroom
 @duske_trenchbroom_2026. Utilising this format would allow us to leverage
 existing tooling.
