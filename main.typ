@@ -110,7 +110,17 @@ so entity code doesn't have to call OpenGL directly)
 developer experience and is bug prone. Use Unreal Engine as an example of a good
 replication system. Discuss Unreal Header Tool.)
 
-Multiplayer networking is a complex problem, and there are many approaches to solving it. At the lowest level, the game interacts directly with network sockets, and sends and receives raw packets @armitage_networking_2006.
+Multiplayer networking is a complex problem, and there are many approaches to
+solving it. At the lowest level, the game interacts directly with network
+sockets, and sends and receives raw packets @armitage_networking_2006. Nowadays,
+most games use a higher-level networking library that is tied to the platform
+that they are publishing to, such as Steamworks
+@valve_corporation_steamworks_2026. The Steamworks SDK provides high-level
+infrastructure for establishing P2P sessions between players (meaning there is
+no need for a dedicated server), and sending messages between players.
+
+Sending messages is only part of the problem; the game must also determine what
+data to send, and when. 
 
 While C++ is standard for game development, it lacks features that game
 developers benefit from, especially in respect to introspection at compile time
