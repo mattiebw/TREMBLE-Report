@@ -136,7 +136,9 @@ runtime, and code can be generated at compile time. With these features, we can
 implement a system similar to Unreal Header Tool, without having to implement a
 custom parser.
 
-Jai was chosen for implementation due to its powerful metaprogramming functionality, and suitability for data-oriented programming. 
+Jai was chosen for implementation due to its powerful metaprogramming
+functionality, suitability for data-oriented programming, and a genuine interest
+in trying out the language.
 
 == Implementation
 
@@ -146,11 +148,22 @@ Jai was chosen for implementation due to its powerful metaprogramming functional
 
 == Problems, Limitations, and Edge Cases
 
+Depending on Steam for networking made testing difficult, as each client
+requires an instance of Steam with a different account logged in, so two clients
+running on the same machine cannot connect to each other. I was able to mitigate
+this by running a second instance in a virtual machine, but this limited
+performance, as the VM didn't have access to the GPU.
+
 If an asset references another, it is not rebuilt when the referenced asset is,
 as the system only cares if the source file has changed. A more robust solution
 would track dependencies as well, and take them into account.
 
 == Alternatives, Improvements, and Future Directions
+
+Instead of relying solely on Steam for networking, the networking backend should
+be abstracted, allowing for other backends such as a custom TCP/UDP
+implementation (which could allow for easier local testing using a loopback
+connection), or other platforms like Epic Online Services.
 
 == Personal Performance
 
