@@ -54,10 +54,6 @@ higher-level languages in a systems language.
 
 == Context and Background Research
 
-(TODO: Asset systems, discuss engines loading raw assets, which can be slow at
-runtime. Discuss the need for metadata. Discuss a preference for diffable
-formats.)
-
 Every game has assets: the models, textures, levels, and shaders that make up
 the game. These assets are often authored in external tools, and then imported.
 This process can be slow; the "raw", interchange files are generally large, as
@@ -66,7 +62,13 @@ they contain much more information than is needed at runtime. @gregory_game_2018
 Modern game engines such as Unreal Engine @epic_games_unreal_2024 implement
 asset pipelines that convert raw assets into optimized formats for runtime use.
 #cite(<llopis_delicious_2009>, form: "prose") advises that any computation that
-can be done offline should be done offline.
+can be done offline, such as parsing of raw formats, and transformations to
+runtime data structures, should be done offline.
+
+#cite(<gregory_game_2018>, form: "prose") also discusses the need for metadata
+to describe how assets are imported, and recommends this data be represented in
+a textual format, such that version control systems can generate diffs for
+changes to the metadata.
 
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality;
 we don't necessarily need ECS, and can address most of the problems with fat
@@ -79,8 +81,9 @@ so entity code doesn't have to call OpenGL directly)
 developer experience and is bug prone. Use Unreal Engine as an example of a good
 replication system. Discuss Unreal Header Tool.)
 
-(TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming
-abilities)
+While C++ is standard for game development, it lacks features that game
+developers benefit from, especially in respect to introspection at compile time
+and runtime. Jai @thekla_inc_jai_2025 
 
 = Analysis
 
