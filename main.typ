@@ -40,9 +40,9 @@
 
 == The Artefact and Problem
 
-TREMBLE is a basic multiplayer FPS game, written from scratch without an engine.
+TREMBLE is a basic multiplayer FPS game, written from scratch without an engine in the Jai programming language.
 
-The artefact aims to address the core systems required to implement a multiplayer FPS game; rendering,
+The artefact aims to address the core systems required to implement a multiplayer FPS game: rendering,
 asset authoring and management, entity management, and networking.
 
 It utilises compile-time execution and code generation to implement integration between the
@@ -52,6 +52,8 @@ the burden of writing bespoke networking code for each entity in the game.
 == Context and Background Research
 
 
+
+(TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming abilities)
 
 = Analysis
 
