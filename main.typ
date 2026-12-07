@@ -120,7 +120,12 @@ infrastructure for establishing P2P sessions between players (meaning there is
 no need for a dedicated server), and sending messages between players.
 
 Sending messages is only part of the problem; the game must also determine what
-data to send, and when. 
+data to send, and when. Some engines may require the developer to write bespoke
+networking code for each entity, to define exactly what needs to be sent, and
+how to handle incoming messages. This hurts iteration speed, and is prone to
+bugs. Unreal Engine @epic_games_unreal_2024 implements a more sophisticated
+system; the engine introspects the objects in the world, and automatically
+generates code to replicate their state over the network.
 
 While C++ is standard for game development, it lacks features that game
 developers benefit from, especially in respect to introspection at compile time
