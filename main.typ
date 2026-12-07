@@ -45,10 +45,11 @@ programming language.
 
 The artefact aims to address some of the core systems required to implement a
 multiplayer FPS game: asset authoring and management, entity management, and
-networking. It implements a custom compile-time asset pipeline, a codegen-backed
-entity system optimised for cache efficiency, and a host-authoritative
-peer-to-peer networking system that automatically replicates the world state to
-clients.
+networking. It implements a custom compile-time asset pipeline to address slow
+loading times, a codegen-backed entity system optimised for cache efficiency,
+and a host-authoritative peer-to-peer networking system that automatically
+replicates the world state to clients, which addresses the boilerplate-heavy
+workflow often seen in systems language code.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -112,6 +113,8 @@ development, with powerful metaprogramming abilities @balbaert_way_2026.
 
 == Requirements
 
+The asset system must have a smooth developer experience; adding a new asset should be as simple as adding a new source file to the Content folder. The system should then 
+
 == Rationale
 
 Rationale for Jai: Types can be introspected at both compile time and
@@ -126,6 +129,8 @@ custom parser.
 == Behaviour and Results
 
 == Problems, Limitations, and Edge Cases
+
+If an asset references another, it is not rebuilt when the referenced asset is, as the system only cares if the source file has changed.
 
 == Alternatives, Improvements, and Future Directions
 
