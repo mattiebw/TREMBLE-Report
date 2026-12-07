@@ -40,9 +40,15 @@
 
 == The Artefact and Problem
 
-TREMBLE is a basic multiplayer FPS game, written from scratch without an engine.
+TREMBLE is a basic multiplayer FPS game, written from scratch without an engine, featuring a
+Quake-inspired 3D world, and networked multiplayer gameplay.
+
+It integrates compile-time execution and code generation to implement integration between the
+codebase and third-party tooling, and implements a custom network replication system to reduce
+the burden of writing bespoke networking code for each entity in the game.
+
 Writing a game without an engine requires building a lot of systems from scratch;
-rendering, asset loading, entity management, and networking are the ones I'll be
+asset loading, third-party tooling integration, entity management, and networking are the ones I'll be
 focusing on in this artefact.
 
 == Context and Background Research
