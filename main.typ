@@ -119,9 +119,14 @@ system should then cook the assets to a runtime format only if they have
 changed, and the game should load them quickly at runtime.
 
 The entity system must be cache efficient, and allow for easy iteration over all
-entities. Adding new entity types should be simple and free of boilerplate, and
+entities, addressing poor runtime performance. Adding new entity types should be simple and free of boilerplate, and
 the entity declaration should be a single source of truth across the games
 internals, the network, and the level editor.
+
+The multiplayer functionality should not require complex setup like a dedicated
+server or port forwarding. The replication of entities across clients should be
+automatic, but configurable for each property of an entity. Motion of entities
+should be smooth at 20 network updates per second.
 
 == Rationale
 
