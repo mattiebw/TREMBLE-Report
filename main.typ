@@ -55,7 +55,7 @@ expressive, no-boilerplate code expected from higher-level languages in a low-le
 
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
 
-(TODO: Replication, discuss how some projects rely on bespoke networking code for each entity, which is a pain to maintain and can be error-prone)
+(TODO: Replication, discuss how writing bespoke networking code is poor developer experience and is bug prone. Use Unreal Engine as an example of a good replication system. Discuss Unreal Header Tool.)
 
 (TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming abilities)
 
