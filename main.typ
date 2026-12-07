@@ -57,28 +57,27 @@ won't cover those systems.
 Importing the "raw" interchange data for game assets is often time and space
 intensive, as they contain much more information than is needed at runtime
 @gregory_game_2018. #cite(<llopis_delicious_2009>, form: "prose") advises that
-any computation that can be done offline, such as cooking of raw formats, and
-transformations to runtime data structures, should be done offline.
-
-#cite(<bilas_data-driven_2002>, form: "prose") argues for
-data-driven authoring workflows; assets like maps shouldn't require programming
-knowledge to work on, so designing them shouldn't involve writing code. The
-tooling for creating them should exist outside of the game's codebase.
+any computation that can be done offline, such as cooking of raw formats into
+runtime optimised data, should be done offline. #cite(<bilas_data-driven_2002>,
+form: "prose") argues for data-driven authoring workflows; assets like maps
+shouldn't involve writing code. The tooling for creating them should exist
+outside of the game's codebase.
 
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
 file format for representing game levels @noauthor_map_2024, as well as the FGD
 file format @noauthor_fgd_nodate, for representing what entity types exist, and
 the data they have. The formats are generalised enough that they saw continued
-use outside of Quake, including support for modern game engines like Godot
-@crawford_funcgodot_2026, and editors for the formats are still in development
-today, such as TrenchBroom @duske_trenchbroom_2026. Utilising this format would
-allow us to leverage existing tooling.
+use, including support for modern game engines like Godot
+@crawford_funcgodot_2026 and editors such as TrenchBroom
+@duske_trenchbroom_2026. Utilising this format would allow us to leverage
+existing tooling.
 
 One common implementation of an entity system is heavy polymorphism, where there
-is a base entity class that all entities inherit from at some point
-@gregory_game_2018. However, this approach has poor cache locality, leading to
-high CPU cache misses, and leads to heap fragmentation, as entities are not
-contiguously allocated in memory @fabian_data-oriented_2018.
+is a base entity class that all entities inherit from @gregory_game_2018, and
+each entity is referenced by a pointer to a heap-allocated instance. However,
+this approach has poor cache locality, leading to high CPU cache misses, and
+leads to heap fragmentation, as entities are not contiguously allocated in
+memory @fabian_data-oriented_2018.
 
 #cite(<nystrom_game_2014>, form: "prose") and #cite(<acton_data-oriented_2014>,
 form: "prose") discuss an alternative approach; entity data is instead stored in
