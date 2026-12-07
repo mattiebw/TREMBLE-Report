@@ -54,11 +54,8 @@ won't cover those systems.
 
 == Context and Background Research
 
-Every game has assets: the models, textures, levels, and shaders that make up
-the game. These assets are often authored in external tools, and then imported.
-This process can be slow; the "raw", interchange files are generally large, as
-they contain much more information than is needed at runtime. @gregory_game_2018
-
+Importing the "raw" interchange data for game assets is often slow, as they
+contain much more information than is needed at runtime @gregory_game_2018.
 Modern game engines such as Unreal Engine @epic_games_unreal_2024 implement
 asset pipelines that convert raw assets into optimized formats for runtime use.
 #cite(<llopis_delicious_2009>, form: "prose") advises that any computation that
@@ -70,32 +67,24 @@ to describe how assets are imported, and recommends this data be represented in
 a textual format, such that version control systems can generate diffs for
 changes to the metadata.
 
-#cite(<bilas_data-driven_2002>, form: "prose") discusses the need for
+#cite(<bilas_data-driven_2002>, form: "prose") argues for
 data-driven authoring workflows; assets like maps shouldn't require programming
 knowledge to work on, so designing them shouldn't involve writing code. The
 tooling for creating them should exist outside of the games codebase.
 
-Modern engines like Source 2 provide tools such as Hammer
-@valve_corporation_hammer_2015, which allow designers to author levels visually
-using advanced mesh editing capabilities. While these tools are extremely
-powerful, their complexity makes them difficult to implement, and specific
-implementations like this are too closely tied to their engine to be reused.
-
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
-file format for representing game levels, as well as the FGD file format, for
-representing what entity types exist, and the data they have. The formats are
-generalised enough that they saw continued use outside of Quake, and editors for
-the formats are still in development today, such as Trenchbroom
-@duske_trenchbroom_2026. Utilising this format would allow us to leverage
-existing tooling.
+file format for representing game levels @noauthor_map_2024, as well as the FGD
+file format @noauthor_fgd_nodate, for representing what entity types exist, and
+the data they have. The formats are generalised enough that they saw continued
+use outside of Quake, and editors for the formats are still in development
+today, such as Trenchbroom @duske_trenchbroom_2026. Utilising this format would
+allow us to leverage existing tooling.
 
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from at some point
-@gregory_game_2018. All entities in the world can then be stored in a single
-array of Entity pointers, which allows for easy iteration and management.
-However, it has poor cache locality, leading to high CPU cache misses, and leads
-to heap fragmentation, as entities are not contiguously allocated in memory
-@fabian_data-oriented_2018.
+@gregory_game_2018. However, this approach has poor cache locality, leading to
+high CPU cache misses, and leads to heap fragmentation, as entities are not
+contiguously allocated in memory @fabian_data-oriented_2018.
 
 #cite(<nystrom_game_2014>, form: "prose") and #cite(<acton_data-oriented_2014>,
 form: "prose") discuss an alternative approach; entity data is instead stored
