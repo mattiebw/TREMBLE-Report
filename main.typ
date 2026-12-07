@@ -51,7 +51,8 @@ expressive, no-boilerplate code expected from higher-level languages in a system
 
 == Context and Background Research
 
-(TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime)
+(TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime. Discuss
+the need for metadata. Discuss a preference for diffable formats.)
 
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
 
