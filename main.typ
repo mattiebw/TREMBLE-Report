@@ -76,7 +76,8 @@ With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
 file format for representing game levels @noauthor_map_2024, as well as the FGD
 file format @noauthor_fgd_nodate, for representing what entity types exist, and
 the data they have. The formats are generalised enough that they saw continued
-use outside of Quake, and editors for the formats are still in development
+use outside of Quake, including support for modern game engines like Godot
+@crawford_funcgodot_2026, and editors for the formats are still in development
 today, such as Trenchbroom @duske_trenchbroom_2026. Utilising this format would
 allow us to leverage existing tooling.
 
@@ -96,13 +97,13 @@ Multiplayer networking is a complex problem, and there are many approaches to
 solving it. At the lowest level, the game interacts directly with network
 sockets, and sends and receives raw packets @armitage_networking_2006. Nowadays,
 most games use a higher-level networking library that is tied to the platform
-that they are publishing to, such as Steamworks
-@valve_corporation_steamworks_2026. The Steamworks SDK provides high-level
-infrastructure for establishing P2P sessions between players (meaning there is
-no need for a dedicated server), and sending messages between players.
+that they are publishing to, such as Steamworks @valve_corporation_steam_nodate.
+The Steamworks SDK provides high-level infrastructure for establishing P2P
+sessions between players (meaning there is no need for a dedicated server), and
+sending messages between players.
 
 Sending messages is only part of the problem; the game must also determine what
-data to send, and when. Some engines may require the developer to write bespoke
+data to send, and to who. Some engines may require the developer to write bespoke
 networking code for each entity, to define exactly what needs to be sent, and
 how to handle incoming messages. This hurts iteration speed, and is prone to
 bugs. Unreal Engine implements a more sophisticated system; the engine
