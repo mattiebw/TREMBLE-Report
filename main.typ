@@ -41,7 +41,7 @@
 == The Artefact and Problem
 
 TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
-programming language, integrating SDL3, OpenGL, Steamworks, and Box3D.
+programming language.
 
 The artefact aims to address some of the core systems required to implement a
 multiplayer FPS game: asset authoring and management, entity management, and
@@ -56,11 +56,9 @@ won't cover those systems.
 
 Importing the "raw" interchange data for game assets is often time and space
 intensive, as they contain much more information than is needed at runtime
-@gregory_game_2018. Modern game engines such as Unreal Engine
-@epic_games_unreal_2024 implement asset pipelines that convert raw assets into
-optimised formats for runtime use. #cite(<llopis_delicious_2009>, form: "prose")
-advises that any computation that can be done offline, such as parsing of raw
-formats, and transformations to runtime data structures, should be done offline.
+@gregory_game_2018. #cite(<llopis_delicious_2009>, form: "prose") advises that
+any computation that can be done offline, such as cooking of raw formats, and
+transformations to runtime data structures, should be done offline.
 
 #cite(<bilas_data-driven_2002>, form: "prose") argues for
 data-driven authoring workflows; assets like maps shouldn't require programming
