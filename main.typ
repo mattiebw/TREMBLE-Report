@@ -65,6 +65,8 @@ they contain much more information than is needed at runtime. @gregory_game_2018
 
 Modern game engines such as Unreal Engine @epic_games_unreal_2024 implement
 asset pipelines that convert raw assets into optimized formats for runtime use.
+#cite(<llopis_delicious_2009>, form: "prose") advises that any computation that
+can be done offline should be done offline.
 
 (TODO: Entity systems, discuss heavy polymorphism being bad for cache locality;
 we don't necessarily need ECS, and can address most of the problems with fat
