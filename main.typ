@@ -110,23 +110,24 @@ bugs. Unreal Engine implements a more sophisticated system; the engine
 introspects the objects in the world, and automatically generates code to
 replicate their state over the network.
 
-While C++ is standard for game development, it lacks features that game
-developers benefit from, especially in respect to introspection at compile time
-and runtime. Unreal Engine implements Unreal Header Tool
-@epic_games_unreal_nodate to address this, which parses C++ header files to
-generate introspection data for the defined types. Jai @thekla_inc_jai_2025 is a
-closed beta programming language designed for game development; while it is
-comparable to C, it has extremely powerful metaprogramming abilities. Types can
-be introspected at both compile time and runtime, and code can be generated at
-compile time. With these features, we can implement a system similar to Unreal
-Header Tool, without having to implement a custom parser, which is a complex and
-error-prone task.
+While C++ is standard for game development, it only recently gained support for
+introspection at compile time @childers_reflection_2025. Unreal Engine
+implements Unreal Header Tool @epic_games_unreal_nodate to address this, which
+parses C++ header files to generate introspection data for the defined types.
+Jai @thekla_inc_jai_2025 is a closed beta programming language designed for game
+development; while it is comparable to C, it has extremely powerful
+metaprogramming abilities @balbaert_way_2026. 
 
 = Analysis
 
 == Requirements
 
 == Rationale
+
+Rationale for Jai: Types can be introspected at both compile time and
+runtime, and code can be generated at compile time. With these features, we can
+implement a system similar to Unreal Header Tool, without having to implement a
+custom parser.
 
 == Implementation
 
