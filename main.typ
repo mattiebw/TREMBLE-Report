@@ -43,14 +43,17 @@
 TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
 programming language, integrating SDL3, OpenGL, Steamworks, and Box3D.
 
-The artefact aims to address the core systems required to implement a
-multiplayer FPS game: rendering, asset authoring and management, entity
-management, and networking.
+The artefact aims to address some of the core systems required to implement a
+multiplayer FPS game: asset authoring and management, entity management, and
+networking.
 
 It utilises compile-time execution and code generation to implement integration
 between the codebase and third-party tooling, and implement a custom network
 replication system to achieve expressive, no-boilerplate code expected from
 higher-level languages in a systems language.
+
+The artefact also contains rendering and physics functionality, but this report
+won't cover those systems.
 
 == Context and Background Research
 
@@ -102,9 +105,6 @@ form: "prose") discuss an alternative approach; entity data is instead stored
 in contiguous arrays, with entities being represented as indices into these
 arrays. This maximises cache density, massively improving throughput during
 iteration for entity updating and rendering.
-
-(TODO: Rendering, we use OpenGL, but discuss how engines abstract rendering away
-so entity code doesn't have to call OpenGL directly)
 
 Multiplayer networking is a complex problem, and there are many approaches to
 solving it. At the lowest level, the game interacts directly with network
