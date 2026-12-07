@@ -46,12 +46,16 @@ The artefact aims to address the core systems required to implement a multiplaye
 asset authoring and management, entity management, and networking.
 
 It utilises compile-time execution and code generation to implement integration between the
-codebase and third-party tooling, and implement a custom network replication system to reduce
-the burden of writing bespoke networking code for each entity in the game.
+codebase and third-party tooling, and implement a custom network replication system to achieve
+expressive, no-boilerplate code expected from higher-level languages in a low-level, systems language.
 
 == Context and Background Research
 
+(TODO: Asset systems, discuss engines loading raw assets, which can be slow at runtime)
 
+(TODO: Entity systems, discuss heavy polymorphism being bad for cache locality; we don't necessarily need ECS, and can address most of the problems with fat structs)
+
+(TODO: Replication, discuss how some projects rely on bespoke networking code for each entity, which is a pain to maintain and can be error-prone)
 
 (TODO: Discuss language choice; use Jai over C++ thanks to metaprogramming abilities)
 
