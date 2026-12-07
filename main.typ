@@ -83,7 +83,7 @@ memory @fabian_data-oriented_2018.
 form: "prose") discuss an alternative approach; entity data is instead stored in
 contiguous arrays, with entities being represented as indices into these arrays.
 This maximises cache density, massively improving throughput during iteration
-for entity updating and rendering.
+for entity updating and rendering @sahan_comparative_2026.
 
 Multiplayer networking is a complex problem; at the lowest level, the game
 interacts directly with network sockets, and sends and receives raw packets
@@ -105,8 +105,7 @@ introspection at compile time @childers_reflection_2025. Unreal Engine
 implements Unreal Header Tool @epic_games_unreal_2026 to address this, which
 parses C++ header files to generate introspection data for the defined types.
 Jai @thekla_inc_jai_2025 is a programming language designed for game
-development; while it is comparable to C, it has extremely powerful
-metaprogramming abilities @balbaert_way_2026.
+development, with powerful metaprogramming abilities @balbaert_way_2026.
 
 = Analysis
 

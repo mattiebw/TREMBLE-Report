@@ -219,3 +219,21 @@
 	urldate = {2026-12-07},
 	date = {2001-03},
 }
+
+@inproceedings{sahan_comparative_2026,
+	title = {Comparative Analysis of Data-Oriented Design Performance in Game Engines: A Case Study of Unity and Godot},
+	issn = {2521-1641},
+	url = {https://ieeexplore.ieee.org/document/11745143},
+	doi = {10.1109/UBMK71847.2026.11745143},
+	shorttitle = {Comparative Analysis of Data-Oriented Design Performance in Game Engines},
+	abstract = {This paper presents a controlled performance comparison of Object-Oriented Programming ({OOP}) and Data-Oriented Design ({DOD}) across two production game engines: Unity and Godot 4. Four configuratidons are evaluated using an identical mass movement benchmark with entity counts from 1,000 to 100,000: Unity {OOP}, Unity Data-Oriented Technology Stack ({DOTS}), Godot {OOP}, and Godot {DOD} via {GDExtension}/C++. Results show that {DOD} outperforms {OOP} in both engines, with speedups of 8.9x in Unity and 37.3x in Godot at 100,000 entities. Both {OOP} configurations fall below 60 {FPS} at 50,000 entities, while both {DOD} configurations sustain playable frame rates at 100,000. Hardware-level cache profiling via {AMD} {uProf} reveals that the mechanisms differ between engines: Unity’s {DOD} gain is primarily cache-driven (L1 miss ratio halved, {IPC} doubled), while Godot’s gain stems from replacing interpreted {GDScript} with native C++ execution. Notably, Godot {DOD} outperforms Unity {DOTS} by 2.6–3.5x across all entity counts, suggesting that native C++ execution with minimal engine overhead can outweigh the advantages of an integrated Entity Component System ({ECS}) framework. All source code and benchmark data are publicly available.},
+	eventtitle = {2026 11th International Conference on Computer Science and Engineering ({UBMK})},
+	pages = {557--562},
+	booktitle = {2026 11th International Conference on Computer Science and Engineering ({UBMK})},
+	author = {Şahan, Muhammed Emre and Evren Gerede, Çağdas},
+	urldate = {2026-12-07},
+	date = {2026-09},
+	note = {{ISSN}: 2521-1641},
+	keywords = {Arrays, cache optimization, data-oriented design, Design methodology, Engines, game engine, Games, Godot {GDExtension}, Measurement, Memory, object-oriented programming, performance benchmarking, Testing, Timing, Unity {DOTS}, {US} Department of Defense, {US} Department of Transportation},
+	file = {Snapshot:C\:\\Users\\mattb\\Zotero\\storage\\S4GXBZAA\\11745143.html:text/html},
+}
