@@ -72,7 +72,12 @@ changes to the metadata.
 
 (TODO: Discuss authoring tools, how do we make levels)
 
-#cite(<bilas_data-driven_2002>, form: "prose") discusses the need for data-driven authoring workflows. 
+#cite(<bilas_data-driven_2002>, form: "prose") discusses the need for
+data-driven authoring workflows; assets like maps shouldn't require programming
+knowledge to work on, so designing them shouldn't involve writing code. The
+tooling for creating them should exist outside of the games codebase.
+
+Modern engines like Source 2 provide tools such as Hammer @valve_corporation_hammer_2015, which allow designers to author levels visually. 
 
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from at some point
