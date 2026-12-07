@@ -70,8 +70,6 @@ to describe how assets are imported, and recommends this data be represented in
 a textual format, such that version control systems can generate diffs for
 changes to the metadata.
 
-(TODO: Discuss authoring tools, how do we make levels)
-
 #cite(<bilas_data-driven_2002>, form: "prose") discusses the need for
 data-driven authoring workflows; assets like maps shouldn't require programming
 knowledge to work on, so designing them shouldn't involve writing code. The
@@ -83,7 +81,13 @@ using advanced mesh editing capabilities. While these tools are extremely
 powerful, their complexity makes them difficult to implement, and specific
 implementations like this are too closely tied to their engine to be reused.
 
-
+With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
+file format for representing game levels, as well as the FGD file format, for
+representing what entity types exist, and the data they have. The formats are
+generalised enough that they saw continued use outside of Quake, and editors for
+the formats are still in development today, such as Trenchbroom
+@duske_trenchbroom_2026. Utilising this format would allow us to leverage
+existing tooling.
 
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from at some point
