@@ -45,12 +45,9 @@ programming language, integrating SDL3, OpenGL, Steamworks, and Box3D.
 
 The artefact aims to address some of the core systems required to implement a
 multiplayer FPS game: asset authoring and management, entity management, and
-networking.
-
-It utilises compile-time execution and code generation to implement integration
-between the codebase and third-party tooling, and implement a custom network
-replication system to achieve expressive, no-boilerplate code expected from
-higher-level languages in a systems language.
+networking. It implements a custom compile-time asset pipeline, a codegen-backed
+entity system optimised for cache efficiency, and a peer-to-peer networking
+system that automatically replicates the world state to clients.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -119,9 +116,9 @@ Sending messages is only part of the problem; the game must also determine what
 data to send, and when. Some engines may require the developer to write bespoke
 networking code for each entity, to define exactly what needs to be sent, and
 how to handle incoming messages. This hurts iteration speed, and is prone to
-bugs. Unreal Engine @epic_games_unreal_2024 implements a more sophisticated
-system; the engine introspects the objects in the world, and automatically
-generates code to replicate their state over the network.
+bugs. Unreal Engine implements a more sophisticated system; the engine
+introspects the objects in the world, and automatically generates code to
+replicate their state over the network.
 
 While C++ is standard for game development, it lacks features that game
 developers benefit from, especially in respect to introspection at compile time
