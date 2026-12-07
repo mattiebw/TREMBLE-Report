@@ -131,14 +131,15 @@ should be smooth at 20 network updates per second.
 
 == Rationale
 
-Rationale for Jai: Types can be introspected at both compile time and
-runtime, and code can be generated at compile time. With these features, we can
-implement a system similar to Unreal Header Tool, without having to implement a
-custom parser.
-
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
-in trying out the language.
+in trying out the language. While C++ does have introspection features as of
+C++26, they are not yet implemented by MSVC
+@cppreferencecom_contributors_c26_2026. With C++, I would either have had to
+implement a complex custom parser, or resorted to a more manual approach, which
+would not have met my requirements for developer experience. Languages like C\#
+have reflection, but it is harder to match the performance of a systems
+language.
 
 == Implementation
 
