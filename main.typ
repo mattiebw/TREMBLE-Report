@@ -43,13 +43,14 @@
 TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
 programming language.
 
-The artefact aims to address some of the core systems required to implement a
-multiplayer FPS game: asset authoring and management, entity management, and
-networking. It implements a custom compile-time asset pipeline to address slow
-loading times, a codegen-backed entity system optimised for cache efficiency,
-and a host-authoritative peer-to-peer networking system that automatically
-replicates the world state to clients, which addresses the boilerplate-heavy
-workflow often seen in systems language code.
+Previous projects I have developed have had poor loading and runtime
+performance. To address this, TREMBLE implements a custom compile-time asset
+pipeline, and a cache-efficient entity system. Games written in systems
+languages can have poor developer experience due to significant boilerplate
+requirements, especially in regards to adding and networking new entity types.
+To address this, TREMBLE implements a codegen-backed entity system optimised for
+cache efficiency, and a host-authoritative peer-to-peer networking system that
+automatically replicates the world state to clients.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -117,6 +118,8 @@ The asset system must have a smooth developer experience; adding a new asset
 should be as simple as adding a new source file to the Content folder. The
 system should then cook the assets to a runtime format only if they have
 changed, and the game should load them quickly at runtime.
+
+The entity system must be cache efficient, and allow for easy iteration over all entities. Adding new entity types should be simple and free of boilerplate.
 
 == Rationale
 
