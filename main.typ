@@ -131,14 +131,15 @@ should be smooth at 20 network updates per second.
 
 == Rationale
 
+TODO: 
+
 Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and cache
 efficiency. Entities are stored as "fat structs", meaning each entity type has
 all its data stored in a single struct, rather than being split across multiple
 components, as recommended by #cite(<nystrom_game_2014>, form: "prose"). This
-allows us simpler implementation, and in practice, slightly better cache
-locality than a component-based approach, as all the data needed to process an
-entity is contiguous. However, it is less flexible than a component-based
+allows us simpler implementation, and most of the cache locality advantages
+compared to an OOP approach. However, it is less flexible than a component-based
 approach, as some entities will be forced to reimplement functionality that
 could have been shared, or inherits data that is not used.
 
@@ -153,6 +154,8 @@ have met my requirements for developer experience. Languages like C\# have
 reflection, but it is harder to match the performance of a systems language.
 
 == Implementation
+
+TODO: Cooking maps from .map format. @hajnoczi_map_2001
 
 = Reflection
 
@@ -188,6 +191,8 @@ implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
 
 TODO: No anticheat, describe basic anticheat based on research
+
+TODO: True ECS
 
 == Personal Performance
 
