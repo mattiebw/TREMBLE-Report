@@ -73,18 +73,17 @@ continued use, including support for modern game engines like Godot
 @crawford_funcgodot_2026 and editors such as TrenchBroom
 @duske_trenchbroom_2026.
 
-One common implementation of an entity system is heavy polymorphism, where there
-is a base entity class that all entities inherit from @gregory_game_2018, and
-each entity is referenced by a pointer to a heap-allocated instance. However,
-this approach has poor cache locality, leading to high CPU cache misses, and
-leads to heap fragmentation, as entities are not contiguously allocated in
-memory @fabian_data-oriented_2018.
+One common implementation of an entity system is an array of heap-allocated
+polymorphic objects @gregory_game_2018. However, this approach has poor cache
+locality, leading to high CPU cache misses, and leads to heap fragmentation, as
+entities are not contiguously allocated in memory @fabian_data-oriented_2018.
 
 #cite(<nystrom_game_2014>, form: "prose") and #cite(<acton_data-oriented_2014>,
 form: "prose") discuss an alternative approach; entity data is instead stored in
 contiguous arrays, with entities being represented as indices into these arrays.
 This maximises cache density, massively improving throughput during iteration
-for entity updating and rendering @sahan_comparative_2026.
+for entity updating and rendering; #cite(<sahan_comparative_2026>, form:
+"prose") shows a 37x speedup in Godot.
 
 Multiplayer networking is a complex problem; at the lowest level, the game
 interacts directly with network sockets, and sends and receives raw packets
@@ -107,6 +106,8 @@ implements Unreal Header Tool @epic_games_unreal_2026 to address this, which
 parses C++ header files to generate introspection data for the defined types.
 Jai @thekla_inc_jai_2025 is a programming language designed for game
 development, with powerful metaprogramming abilities @balbaert_way_2026.
+
+
 
 = Analysis
 
