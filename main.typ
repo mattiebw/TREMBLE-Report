@@ -170,10 +170,7 @@ per-platform implementation details are abstracted away, as are optimisations
 such as Nagle's algorithm, which merges small packets together to reduce network
 congestion @armitage_networking_2006. For the end user, it allows them to
 connect to other players without needing to set up a dedicated server, or
-configure port forwarding on their router. However, the lobbying system locks us
-into the Steam platform. With that said, the network messages portion of the
-system is available as an open source library that is not tied to Steam
-@valve_corporation_gamenetworkingsockets_2026.
+configure port forwarding on their router.
 
 The replication system only sends properties that have changed, to save network
 bandwidth, improving network stability. It uses the hash of each property's
@@ -285,6 +282,9 @@ Instead of relying solely on Steam for sessions, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
 implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
+We could continue to utilise Steam's networking backend, as it is available
+separate to the Steamworks SDK as an open source library
+@valve_corporation_gamenetworkingsockets_2026.
 
 The replication system allows some properties to be OwnerAuth, which means the
 client that owns the entity is allowed to set the value of the property, and the
@@ -297,26 +297,23 @@ player's speed, and that it would not involve impossible physics
 @bethea_server-side_2008. If not, the host could reject the packet, or kick the
 player.
 
-The entity system in the game works well, but it does not implement a true ECS.
-Even in this small project, the problems of inheritance versus composition are
-apparent; some entities have to reimplement functionality that could have been
-shared, or inherit data that is not used. A true ECS would allow for more
-flexibility, and would allow for more complex entity types to be created without
-boilerplate. Furthermore, the current entity system still uses function pointers
-for entity behaviour, which is not ideal for cache locality. Even in this form,
-the functions could be resolved to static calls using compile time code
-generation. A full entity component system would improve cache locality further,
-by spending more of the cache line on data that is being used by the current
-system.
+The entity system does not implement a true ECS. Even in this small project, the
+problems of inheritance versus composition are apparent; some entities have to
+reimplement functionality that could have been shared, or inherit data that is
+not used. A true ECS would allow for more flexibility, and would allow for more
+complex entity types to be created without boilerplate. Furthermore, the current
+entity system still uses function pointers for entity behaviour, which is not
+ideal for cache locality. Even in this form, the functions could be resolved to
+static calls using compile time code generation. A full entity component system
+would improve cache locality further, by spending more of the cache line on data
+that is being used by the current system @nystrom_game_2014.
 
 Quake maps are simple to implement, and have mature tooling. However, they are
 not as flexible as modern formats that use regular polygonal meshes to represent
 level geometry. Quake map brushes cannot be concave, for example. Furthermore,
 while computers of the era did not have the processing power to manipulate
 complex meshes in real time, modern computers do; there is no need to save
-brushes as a set of planes. Hammer 2 @valve_corporation_hammer_2015 maintains
-the direct mesh editing workflow of Quake-style editors, but is much more
-flexible.
+brushes as a set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
 
 == Personal Performance
 
