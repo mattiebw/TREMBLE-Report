@@ -208,7 +208,9 @@ systems, including entity storage, and network-stable identifiers. The same
 reflected data is used to generate the entity definition file for the level
 editor using string templates and basic replace procedures.
 
-
+The main game loop runs as fast as possible, and updates subsystems like input,
+entities, and rendering. Separately, physics steps runs at a fixed 60hz based on
+#cite(<fiedler_fix_2004>, form: "prose"), and networking runs at a fixed 20hz.
 
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
