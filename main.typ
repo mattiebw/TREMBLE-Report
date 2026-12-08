@@ -349,8 +349,6 @@ brushes as a set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
 
 == Personal Performance
 
-TODO: Need more here.
-
 The decision to use Jai as the implementation language allowed me to experiment
 with a new language, and understand the uses of metaprogramming. However, it
 slowed down development significantly, as the language does not have a mature
