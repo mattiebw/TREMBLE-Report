@@ -1,6 +1,13 @@
 #import "@preview/lambda-notes:0.1.0": *
+#import "@preview/wordometer:0.1.6": word-count, total-words
+
+#show: word-count
 
 #set text(font: "Roboto", size: 11pt)
+
+#show raw.where(lang: "jai"): set raw(
+  syntaxes: "Jai.sublime-syntax"
+)
 
 #show: lambda-notes.with(
   title: align(center)[
@@ -26,7 +33,7 @@
           [Artefact Title], [TREMBLE],
           [Author], [Matt Ware],
           [Student ID], [UP2193347],
-          [Word Count], [0],
+          [Word Count], [#total-words],
         )
       ]
     ]
@@ -146,11 +153,11 @@ Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and cache
 efficiency. Entities are stored as "fat structs", meaning each entity type has
 all its data stored in a single struct, rather than being split across multiple
-components, as proposed by #cite(<nystrom_game_2014>, form: "prose"). This
-allows us simpler implementation, and most of the cache locality advantages
-compared to an OOP approach. However, it is less flexible than a component-based
-approach, as some entities will be forced to reimplement functionality that
-could have been shared, or inherits data that is not used.
+components, as proposed by #cite(<nystrom_game_2014>, form: "prose"). Compared
+to a component-based approach, this provides a simpler implementation, and most
+of the cache locality advantages, but is less flexible, as some entities will be
+forced to reimplement functionality that could have been shared, or inherits
+data that is not used.
 
 Steam networking was chosen for its ease of use, both on the implementation
 side, and for the end user. In comparison to working with raw sockets, the
@@ -188,7 +195,7 @@ reflection, but it is harder to match the performance of a systems language.
 
 == Implementation
 
-TODO: Cooking maps from .map format. @hajnoczi_map_2001
+When processing raw map data, 
 
 Assets can reference other assets, but the order of loading is random, so the
 system must handle this. We do this by loading all assets in two passes; the
@@ -226,8 +233,19 @@ jump pad. Adding the visual assets was straightforward, and involved simply
 copying the source files into the Content folder. Defining the entity and its
 properties was simply creating a struct in the source code, and its properties
 were correctly exposed to the level editor, and replicated to clients. Overall,
-I believe the goal was met; adding a new entity type was simple, and required no
-boilerplate code.
+I believe the goal was met; adding a new entity type with reflection support was
+simple, and required no boilerplate code:
+
+```jai
+JumpPadEntity :: struct @Entity
+{
+    using #as primEntity: PrimitiveEntity;
+
+    model:     Asset_Ref(ModelAsset);          @Replicated
+    materials: [..]Asset_Ref(MaterialAsset);   @Replicated
+    force:     float32 = 25;                   @Replicated
+}
+```
 
 == Problems, Limitations, and Edge Cases
 
