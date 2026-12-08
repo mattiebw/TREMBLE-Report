@@ -185,17 +185,23 @@ reflection, but it is harder to match the performance of a systems language.
 
 TODO: Cooking maps from .map format. @hajnoczi_map_2001
 
+Assets can reference other assets, but the order of loading is random, so the
+system must be handle this. We do this by loading all assets in two passes; the
+first pass loads all assets, and the second pass resolves any references.
+
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
 = Reflection
 
 == Behaviour and Results
 
-TODO: Compare load times of uncooked assets vs cooked assets (can compare cook
-times to runtime load times, with caveat that cooking is run as bytecode, not
-optimised machine code)
-
-Asset loading time at runtime is very fast compared to the time it takes to process the raw asset data. For example, loading the main map takes 0.3ms, compared to about a second to process the raw .map file. It's important to note that the runtime load time is an optimised machine code binary, while the cooking is run as bytecode. Regardless, the speedup is significant, and the runtime load time is well within the requirements.
+Asset loading time at runtime is very fast compared to the time it takes to
+process the raw asset data. For example, loading the main map takes 1ms,
+compared to about a second to process the raw .map file - a speedup of 1000x.
+It's important to note that the runtime load time is an optimised machine code
+binary, while the cooking is run as bytecode. Regardless, the speedup is
+significant, and the runtime load time is well within the requirements. Texture
+loading is the current bottleneck, as the texture assets remain in PNG format. All assets 
 
 TODO: Show off smooth motion of entities. Not fully working, bullets stutter for
 a moment. Could be solved with client-side prediction, right now they simply
@@ -229,6 +235,8 @@ as the system only cares if the source file has changed. A more robust solution
 would track dependencies as well, and take them into account.
 
 == Alternatives, Improvements, and Future Directions
+
+Asset loading could be easily multithreaded, as the assets are independent of each other.
 
 Instead of relying solely on Steam for networking, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
