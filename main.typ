@@ -149,6 +149,8 @@ compared to an OOP approach. However, it is less flexible than a component-based
 approach, as some entities will be forced to reimplement functionality that
 could have been shared, or inherits data that is not used.
 
+Steam networking was chosen for its ease of use, both on the implementation side, and for the end user. 
+
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
 in trying out the language. While C++ does have introspection features as of
