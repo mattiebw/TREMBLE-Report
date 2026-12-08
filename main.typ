@@ -62,8 +62,7 @@ boilerplate requirements. To address this, TREMBLE implements a
 host-authoritative networking system with reflection-driven automatic
 replication, and supports third-party level editing tools.
 
-The artefact also contains rendering and physics functionality, but this report
-won't cover those systems.
+Rendering and physics systems exist, but are out of scope for this report.
 
 == Context and Background Research
 
@@ -73,28 +72,25 @@ intensive, as they contain much more information than is needed at runtime
 any computation that can be done offline, such as cooking of raw formats into
 runtime optimised data, should be done offline. #cite(<bilas_data-driven_2002>,
 form: "prose") argues for data-driven authoring workflows; assets like maps
-shouldn't involve writing code. The tooling for creating them should exist
-outside of the game's codebase.
+shouldn't involve writing code.
 
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
-file format for representing game levels @yang_map_2024, as well as the
-FGD file format @yang_fgd_nodate, for representing what entity types
-exist, and the data they have. The formats are generalised enough that they saw
-continued use, including support for modern game engines like Godot
-@crawford_funcgodot_2026 and editors such as TrenchBroom
-@duske_trenchbroom_2026.
+file format for representing game levels @yang_map_2024, and the FGD file format
+@yang_fgd_nodate for representing entity types; the formats saw continued use,
+including support for modern game engines like Godot @crawford_funcgodot_2026
+and editors such as TrenchBroom @duske_trenchbroom_2026.
 
 One common implementation of an entity system is an array of heap-allocated
-polymorphic objects @gregory_game_2018. However, this approach has poor cache
-locality, leading to high CPU cache misses, and leads to heap fragmentation, as
-entities are not contiguously allocated in memory @fabian_data-oriented_2018.
+polymorphic objects @gregory_game_2018. However, as entities are not
+contiguously allocated in memory, this approach has poor cache locality, leading
+to high CPU cache misses, and causes heap fragmentation
+@fabian_data-oriented_2018.
 
 #cite(<nystrom_game_2014>, form: "prose") and #cite(<acton_data-oriented_2014>,
 form: "prose") discuss an alternative approach; entity data is instead stored in
 contiguous arrays, with entities being represented as indices into these arrays.
-This maximises cache density, massively improving throughput during iteration
-for entity updating and rendering; #cite(<sahan_comparative_2026>, form:
-"prose") show a 37x speedup in Godot.
+This maximises cache density, improving throughput for updating and rendering;
+#cite(<sahan_comparative_2026>, form: "prose") show a 37x speedup in Godot.
 
 Multiplayer networking is a complex problem; at the lowest level, the game
 interacts directly with network sockets, and sends and receives raw packets
