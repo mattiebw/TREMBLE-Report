@@ -47,9 +47,9 @@ Previous projects I have developed have had poor loading and runtime
 performance. To address this, TREMBLE implements a custom compile time asset
 pipeline, and a cache-efficient entity system. Games written from scratch in
 systems languages can have poor developer experience due to significant
-boilerplate requirements. To address this, TREMBLE implements a
-host-authoritative peer-to-peer networking system that automatically replicates
-the world state to clients, and supports third-party level editing tools.
+boilerplate requirements. To address this, TREMBLE implements a host
+authoritative networking system with reflection-driven automatic replication,
+and supports third-party level editing tools.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -100,14 +100,17 @@ sophisticated system; the engine introspects the objects in the world, and
 automatically generates code to replicate their state over the network
 @epic_games_networking_2026.
 
+/*
 While C++ is standard for game development, it only recently gained support for
 introspection at compile time @childers_reflection_2025. Unreal Engine
 implements Unreal Header Tool @epic_games_unreal_2026 to address this, which
 parses C++ header files to generate introspection data for the defined types.
 Jai @thekla_inc_jai_2025 is a programming language designed for game
 development, with powerful metaprogramming abilities @balbaert_way_2026.
+*/
 
-TODO: "what do these sources reveal about the problem"
+Overall, the research indicates that compile time metaprogramming offers a way
+to address multiple problems at once.
 
 = Analysis
 
@@ -170,7 +173,7 @@ is acceptable as replication packets are frequent. Interpolation targets the
 value 150ms in the past, as recommended by #cite(<bernier_latency_2001>, form:
 "prose"), as a compromise between latency and smoothness.
 
-Jai was chosen for implementation due to its powerful metaprogramming
+Jai @thekla_inc_jai_2025 was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
 in trying out the language. While C++ does have introspection features as of
 C++26, they are not as extensive as Jai's, as there is no way to add code at
