@@ -44,7 +44,7 @@ TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
 programming language.
 
 Previous projects I have developed have had poor loading and runtime
-performance. To address this, TREMBLE implements a custom compile-time asset
+performance. To address this, TREMBLE implements a custom compile time asset
 pipeline, and a cache-efficient entity system. Games written from scratch in
 systems languages can have poor developer experience due to significant
 boilerplate requirements. To address this, TREMBLE implements a
@@ -121,7 +121,7 @@ quickly at runtime - double digit milliseconds at most.
 The entity system must be cache efficient, and allow for easy iteration over all
 entities, addressing poor runtime performance. Adding new entity types should be
 simple and free of boilerplate, and the entity declaration should be a single
-source of truth across the games internals, the network, and the level editor,
+source of truth across the game's internals, the network, and the level editor,
 addressing the poor developer experience from significant boilerplate.
 
 The multiplayer functionality should not require complex setup like a dedicated
@@ -160,7 +160,7 @@ into the Steam platform. With that said, the network messages portion of the
 system is available as an open source library that is not tied to Steam
 @valve_corporation_gamenetworkingsockets_2026.
 
-The replication system uses the hash of each properties value to determine if it
+The replication system uses the hash of each property's value to determine if it
 needs replicating, as opposed to a dirty flag, as it is more robust to the
 property being updated. However, it is more expensive to compute. Messages
 related to adding and removing entities are sent reliably, meaning they will
@@ -186,7 +186,7 @@ reflection, but it is harder to match the performance of a systems language.
 TODO: Cooking maps from .map format. @hajnoczi_map_2001
 
 Assets can reference other assets, but the order of loading is random, so the
-system must be handle this. We do this by loading all assets in two passes; the
+system must handle this. We do this by loading all assets in two passes; the
 first pass loads all assets, and the second pass resolves any references.
 
 The below diagram shows the flow of data through the replication system.
@@ -219,7 +219,7 @@ require bespoke code per entity type.
 To test the developer experience, I implemented a new entity type - a simple
 jump pad. Adding the visual assets was straightforward, and involved simply
 copying the source files into the Content folder. Defining the entity and its
-properties was simply creating a struct in the source code, and it's properties
+properties was simply creating a struct in the source code, and its properties
 were correctly exposed to the level editor, and replicated to clients. Overall,
 I believe the goal was met; adding a new entity type was simple, and required no
 boilerplate code.
@@ -276,7 +276,7 @@ shared, or inherit data that is not used. A true ECS would allow for more
 flexibility, and would allow for more complex entity types to be created without
 boilerplate. Furthermore, the current entity system still uses function pointers
 for entity behaviour, which is not ideal for cache locality. Even in this form,
-the functions could be resolved to static calls using compile-time code
+the functions could be resolved to static calls using compile time code
 generation. A full entity component system would improve cache locality further,
 by spending more of the cache line on data that is being used by the current
 system.
@@ -306,4 +306,4 @@ TODO: Conclude.
 = Bibliography
 
 // Disable title on the bibliography as it does not correctly increment the chapter counter.
-#bibliography("refs.bib", full: true, style: "apa", title: none)
+#bibliography("refs.bib", full: false, style: "apa", title: none)
