@@ -200,7 +200,11 @@ meshes by material, allowing us to batch draw calls by face texture. Original
 brush meshes are also stored, so Box3D can generate convex hull colliders for
 them.
 
-
+Compile-time AST inspection is used to discover all entity and packet types; it
+loops over all struct definitions and looks for those with the `\@Entity` and
+`\@Packet` tags. The `\#insert` directive is then used to add generated code for
+the entity and replication systems, including entity storage, and network-stable
+identifiers.
 
 Assets can reference other assets, but the order of loading is random, so the
 system must handle this. We do this by loading all assets in two passes; the
