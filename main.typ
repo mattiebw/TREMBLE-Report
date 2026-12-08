@@ -294,41 +294,31 @@ which is what Unreal Engine does @epic_games_networking_2026.
 Asset loading could be easily multithreaded, as the assets are independent of
 each other.
 
-Instead of relying solely on Steam for sessions, the networking backend should
-be abstracted, allowing for other backends such as a custom TCP/UDP
-implementation (which could allow for easier local testing using a loopback
-connection), or other platforms like Epic Online Services @epic_games_epic_2026.
-I could continue to utilise Steam's networking backend, as it is available
-separate to the Steamworks SDK as an open source library
-@valve_corporation_gamenetworkingsockets_2026.
+The session backend should be abstracted, allowing for other backends than
+Steam, such as a custom TCP/UDP implementation (which could allow for easier
+local testing through a loopback connection), or platforms like Epic Online
+Services @epic_games_epic_2026.
 
 The replication system allows some properties to be OwnerAuth, which means the
-client that owns the entity is allowed to set the value of the property, and the
-host will accept it. It is through this mechanism that clients are able to move
-their player character. However, this is a security risk, as a malicious client
-could set their position to be anywhere. An initial level of anticheat could be
-implemented by having the host validate the position; it could check the
-difference and validate that the movement is reasonably possible with the
-player's speed, and that it would not involve impossible physics
-@bethea_server-side_2008. If not, the host could reject the packet, or kick the
-player.
+client that owns the entity can set the value of the property, and the host will
+accept it. This allows clients to move their player, but a malicious client
+could set their position to be anywhere. An initial cheat prevention have the
+host validate the position; they could check the difference and validate that
+the movement is reasonably possible with the player's speed, and that it would
+not involve impossible physics @bethea_server-side_2008. Client-side prediction
+of motion @bernier_latency_2001 could solve most stutter; future directions
+include designing an implementation that maintains the low-boilerplate
+requirement.
 
-Client-side prediction of motion @bernier_latency_2001 could be implemented to
-solve most stutter; future directions include implementing this in a way that
-maintains the low-boilerplate requirement. Prediction could be another flag set
-on a per-property basis.
-
-The entity system does not implement a true ECS. Even in this small project,
-while the entity system has simpler implementation than an ECS, the problems of
-inheritance versus composition are apparent; some entities have to reimplement
-functionality that could have been shared, or inherit data that is not used. A
-true ECS would allow for more flexibility, and would allow for more complex
-entity types to be created without boilerplate. Furthermore, the current entity
-system still uses function pointers for entity behaviour, which is not ideal for
-cache locality. Even in this form, the functions could be resolved to static
-calls using compile-time code generation. A full entity component system would
+Even in this small project, while the entity system has simpler implementation
+than an ECS, the problems of inheritance versus composition are apparent; some
+entities have to reimplement functionality that could have been shared, or
+inherit data that is not used. An ECS would allow for more flexibility, and
 improve cache locality further, by spending more of the cache line on data that
-is being used by the current system @nystrom_game_2014.
+is being used by the current system @nystrom_game_2014. Furthermore, the current
+entity system uses function pointers for entity behaviour, hurting cache
+locality. The functions could be resolved to static calls using compile-time
+code generation.
 
 Quake maps are simple to implement, and have mature tooling. However, they are
 not as flexible as modern formats that use regular polygonal meshes to represent
