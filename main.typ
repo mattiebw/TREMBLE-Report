@@ -55,12 +55,12 @@ TREMBLE is a basic multiplayer FPS, with a custom engine written in the Jai
 programming language.
 
 Previous projects I have developed have had poor loading and runtime
-performance. To address this, TREMBLE implements a custom compile time asset
+performance. To address this, TREMBLE implements a custom compile-time asset
 pipeline, and a cache-efficient entity system. Games written from scratch in
 systems languages can have poor developer experience due to significant
-boilerplate requirements. To address this, TREMBLE implements a host
-authoritative networking system with reflection-driven automatic replication,
-and supports third-party level editing tools.
+boilerplate requirements. To address this, TREMBLE implements a
+host-authoritative networking system with reflection-driven automatic
+replication, and supports third-party level editing tools.
 
 The artefact also contains rendering and physics functionality, but this report
 won't cover those systems.
@@ -113,7 +113,7 @@ automatically generates code to replicate their state over the network
 
 /*
 While C++ is standard for game development, it only recently gained support for
-introspection at compile time @childers_reflection_2025. Unreal Engine
+introspection at compile-time @childers_reflection_2025. Unreal Engine
 implements Unreal Header Tool @epic_games_unreal_2026 to address this, which
 parses C++ header files to generate introspection data for the defined types.
 Jai @thekla_inc_jai_2025 is a programming language designed for game
@@ -123,7 +123,7 @@ development, with powerful metaprogramming abilities @balbaert_way_2026.
 Overall, the research indicates that underlying data representation has a
 significant impact on performance (as it affects memory access patterns) and
 developer experience (as it affects the ease of development and maintenance),
-and that compile time reflection can be used to improve both of these aspects.
+and that compile-time reflection can be used to improve both of these aspects.
 
 = Analysis
 
@@ -131,7 +131,7 @@ and that compile time reflection can be used to improve both of these aspects.
 
 Adding a new asset should be as simple as adding a new source file to the
 Content folder. The system should then cook the assets to a runtime format only
-if they have changed, improving compile times, and the game should load them
+if they have changed, improving compile-times, and the game should load them
 quickly at runtime, aiming for less than 100ms for all assets to be loaded.
 
 The entity system must be cache efficient, and allow for easy iteration over all
@@ -147,7 +147,7 @@ should have no visible stutter at 20hz network updates.
 
 == Rationale
 
-Compile time cooking to binary formats allows for the optimisation of data for
+compile-time cooking to binary formats allows for the optimisation of data for
 runtime use, meaning the game loads quicker, as it can skip expensive parsing at
 runtime; most of the loading at runtime is therefore reduced to simple memory
 copies. For example, it transforms mesh files from any given model format into
@@ -178,14 +178,15 @@ related to adding and removing entities are sent reliably, meaning they will
 always arrive, and in order. Messages related to updating entity properties are
 sent unreliably, meaning they may be dropped, and may arrive out of order. This
 is acceptable as replication packets are frequent. Interpolation targets the
-value 150ms in the past, as recommended by #cite(<bernier_latency_2001>, form:
-"prose"), as a compromise between latency and smoothness.
+value 150ms in the past, slightly higher than recommended by
+#cite(<bernier_latency_2001>, form: "prose"), as a compromise between latency
+and smoothness.
 
 Jai @thekla_inc_jai_2025 was chosen for implementation due to its powerful
 metaprogramming functionality, suitability for data-oriented programming, and a
 genuine interest in trying out the language. While C++ does have introspection
 features as of C++26, they are not as extensive as Jai's, as there is no way to
-add code at compile time. Additionally, it is not yet implemented by MSVC
+add code at compile-time. Additionally, it is not yet implemented by MSVC
 @cppreferencecom_contributors_c26_2026. With C++, I would either have had to
 implement a complex custom parser like UHT, or resorted to a more manual
 approach like macros or a separate entity definition format, which would not
@@ -217,12 +218,13 @@ entities, and rendering. Separately, physics steps runs at a fixed 60hz based on
 #cite(<fiedler_fix_2004>, form: "prose"), and replication runs at a fixed 20hz.
 Network messages are polled every frame; when one is received, the packet ID is
 decoded with generated code, and routed to the appropriate handler, which must
-be defined or else a compile time error is generated. If an interpolated
+be defined or else a compile-time error is generated. If an interpolated
 property is updated, the new value and its timestamp are added to a small ring
 buffer of past values, which is queried every frame to determine the
-interpolated value to use for rendering.
+interpolated value to use for rendering. See Figure 1 for more.
 
-#figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
+#figure(image("TrembleDataFlow.drawio.png", width: 100%), caption:
+[A data flow diagram for the replication system])
 
 Assets can reference other assets, but the order of loading is random, so the
 system must handle this. I do this by loading all assets in two passes; the
@@ -283,8 +285,8 @@ performance, as the VM didn't have access to the GPU.
 When testing replication on a VM, I found that the systems differed in their
 timekeeping, which caused interpolation timestamps to be multiple days off. This
 was mitigated by constantly calculating the time offset between the two systems
-by requesting the hosts time value, and calculating the difference, while
-considering the network latency. This offset is then applied to the clients time
+by requesting the host's time value, and calculating the difference, while
+considering the network latency. This offset is then applied to the client's time
 value when sending replication messages, synchronising the time across the
 network.
 
@@ -336,7 +338,7 @@ true ECS would allow for more flexibility, and would allow for more complex
 entity types to be created without boilerplate. Furthermore, the current entity
 system still uses function pointers for entity behaviour, which is not ideal for
 cache locality. Even in this form, the functions could be resolved to static
-calls using compile time code generation. A full entity component system would
+calls using compile-time code generation. A full entity component system would
 improve cache locality further, by spending more of the cache line on data that
 is being used by the current system @nystrom_game_2014.
 
@@ -349,9 +351,9 @@ brushes as a set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
 
 == Personal Performance
 
-I am proud of the performance of the artefact, and how it has met my system
-requirements. I also now understand the uses of metaprogramming, which is a
-powerful tool that is emphasised in most modern languages.
+The artefact did largely meet the requirements I set, and I gained understanding
+of the uses of metaprogramming, which is a powerful tool that is emphasised in
+most modern languages.
 
 The learning curve of using a new language meant I made architectural decisions
 that led to technical debt that I did not have time to address; multiple
@@ -367,15 +369,14 @@ standard library, and has limited documentation.
 
 = Conclusion
 
-TREMBLE demonstrates that metaprogramming, compile time reflection, offline
+TREMBLE demonstrates that metaprogramming, compile-time reflection, offline
 processing, and data-oriented design can be used to implement a performant game
 in respect to load and runtime, but with minimal repetitive code. Testing
-demonstrated that the artefact met the requirements initially set out were
-largely met, and that the artefact is a good starting point for future
-development to address limitations such as unreliable replication, client-side
-authority and prediction, and a more flexible entity system. Overall, I have
-gained valuable practical experience in designing, implementing, and evaluating
-game systems.
+demonstrated that the artefact largely met the requirements initially set out,
+and that the artefact is a good starting point for future development to address
+limitations such as unreliable replication, client-side authority and
+prediction, and a more flexible entity system. Overall, I have gained valuable
+practical experience in designing, implementing, and evaluating game systems.
 
 = Bibliography
 
