@@ -260,9 +260,19 @@ connection), or other platforms like Epic Online Services @epic_games_epic_2026.
 
 TODO: No anticheat, describe basic anticheat based on research
 
+The replication system allows some properties to be OwnerAuth, which means the
+client that owns the entity is allowed to set the value of the property, and the
+host will accept it. It is through this mechanism that clients are able to move
+their player character. However, this is a security risk, as a malicious client
+could set their position to be anywhere. An initial level of anticheat could be
+implemented by having the host validate the position; it could check the
+difference and validate that the movement is reasonably possible with the
+player's speed. If not, the host could reject the packet, or kick the player.
 
 
 TODO: True ECS
+
+TODO: Polygonal based maps for more complex levels
 
 == Personal Performance
 
