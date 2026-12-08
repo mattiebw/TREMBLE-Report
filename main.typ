@@ -366,7 +366,9 @@ ecosystem (I had to write bindings for Box3D myself).
 
 = Conclusion
 
-TODO: Conclude.
+TREMBLE demonstrates that metaprogramming, compile time reflection, and
+data-oriented design can be used to implement a performant game, but with
+minimal repetitive code.
 
 = Bibliography
 
