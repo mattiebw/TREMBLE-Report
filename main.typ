@@ -156,9 +156,9 @@ Nagle's algorithm, which merges small packets together to reduce network
 congestion @armitage_networking_2006. For the end user, it allows them to
 connect to other players without needing to set up a dedicated server, or
 configure port forwarding on their router. However, the lobbying system locks us
-into the Steam platform, and makes local testing difficult. With that said, the
-network messages portion of the system is available as an open source library
-that is not tied to Steam @valve_corporation_gamenetworkingsockets_2026.
+into the Steam platform. With that said, the network messages portion of the
+system is available as an open source library that is not tied to Steam
+@valve_corporation_gamenetworkingsockets_2026.
 
 The replication system uses the hash of each properties value to determine if it
 needs replicating, as opposed to a dirty flag, as it is more robust to the
@@ -209,7 +209,12 @@ running on the same machine cannot connect to each other. I was able to mitigate
 this by running a second instance in a virtual machine, but this limited
 performance, as the VM didn't have access to the GPU.
 
-TODO: Clock desync
+When testing replication on a VM, I found that the systems differed in their
+timekeeping, which caused interpolation timestamps to be multiple days off. This
+was mitigated by constantly calculating the time offset between the two systems
+by requesting the hosts time value, and calculating the difference, while
+considering the network latency. This offset is then applied to the clients time
+value when sending replication messages.
 
 TODO: Replication desync if unreliable messages are dropped
 
