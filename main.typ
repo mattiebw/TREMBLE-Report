@@ -120,8 +120,10 @@ Jai @thekla_inc_jai_2025 is a programming language designed for game
 development, with powerful metaprogramming abilities @balbaert_way_2026.
 */
 
-Overall, the research indicates that compile time metaprogramming offers a way
-to address multiple problems at once.
+Overall, the research indicates that underlying data representation has a
+significant impact on performance (as it affects memory access patterns) and
+developer experience (as it affects the ease of development and maintenance),
+and that compile time reflection can be used to improve both of these aspects.
 
 = Analysis
 
@@ -212,7 +214,13 @@ editor using string templates and basic replace procedures.
 
 The main game loop runs as fast as possible, and updates subsystems like input,
 entities, and rendering. Separately, physics steps runs at a fixed 60hz based on
-#cite(<fiedler_fix_2004>, form: "prose"), and networking runs at a fixed 20hz. 
+#cite(<fiedler_fix_2004>, form: "prose"), and replication runs at a fixed 20hz.
+Network messages are polled every frame; when one is received, the packet ID is
+decoded with generated code, and routed to the appropriate handler, which must
+be defined or else a compile time error is generated. If an interpolated
+property is updated, the new value and its timestamp are added to a small ring
+buffer of past values, which is queried every frame to determine the
+interpolated value to use for rendering.
 
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
