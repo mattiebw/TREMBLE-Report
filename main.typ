@@ -163,21 +163,23 @@ into the Steam platform. With that said, the network messages portion of the
 system is available as an open source library that is not tied to Steam
 @valve_corporation_gamenetworkingsockets_2026.
 
-The replication system uses the hash of each property's value to determine if it
-needs replicating, as opposed to a dirty flag, as it is more robust to the
-property being updated. However, it is more expensive to compute. Messages
-related to adding and removing entities are sent reliably, meaning they will
-always arrive, and in order. Messages related to updating entity properties are
-sent unreliably, meaning they may be dropped, and may arrive out of order. This
-is acceptable as replication packets are frequent. Interpolation targets the
-value 150ms in the past, as recommended by #cite(<bernier_latency_2001>, form:
-"prose"), as a compromise between latency and smoothness.
+The replication system only sends properties that have changed, to save network
+bandwidth, improving network stability. It uses the hash of each property's
+value to determine if it needs replicating, as opposed to a dirty flag, as it is
+more robust to the property being updated. However, it is more expensive to
+compute. Messages related to adding and removing entities are sent reliably,
+meaning they will always arrive, and in order. Messages related to updating
+entity properties are sent unreliably, meaning they may be dropped, and may
+arrive out of order. This is acceptable as replication packets are frequent.
+Interpolation targets the value 150ms in the past, as recommended by
+#cite(<bernier_latency_2001>, form: "prose"), as a compromise between latency
+and smoothness.
 
-Jai @thekla_inc_jai_2025 was chosen for implementation due to its powerful metaprogramming
-functionality, suitability for data-oriented programming, and a genuine interest
-in trying out the language. While C++ does have introspection features as of
-C++26, they are not as extensive as Jai's, as there is no way to add code at
-compile time. Additionally, it is not yet implemented by MSVC
+Jai @thekla_inc_jai_2025 was chosen for implementation due to its powerful
+metaprogramming functionality, suitability for data-oriented programming, and a
+genuine interest in trying out the language. While C++ does have introspection
+features as of C++26, they are not as extensive as Jai's, as there is no way to
+add code at compile time. Additionally, it is not yet implemented by MSVC
 @cppreferencecom_contributors_c26_2026. With C++, I would either have had to
 implement a complex custom parser like UHT, or resorted to a more manual
 approach like macros or a separate entity definition format, which would not
