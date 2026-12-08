@@ -119,7 +119,7 @@ to address multiple problems at once.
 Adding a new asset should be as simple as adding a new source file to the
 Content folder. The system should then cook the assets to a runtime format only
 if they have changed, improving compile times, and the game should load them
-quickly at runtime - double digit milliseconds at most.
+quickly at runtime, aiming for less than 100ms for all assets to be loaded.
 
 The entity system must be cache efficient, and allow for easy iteration over all
 entities, addressing poor runtime performance. Adding new entity types should be
