@@ -349,6 +349,12 @@ brushes as a set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
 
 == Personal Performance
 
+I am proud of the performance of the artefact, and what I have learned of the
+uses of metaprogramming, which is a powerful tool that is emphasised in most
+modern languages.
+
+
+
 The decision to use Jai as the implementation language allowed me to experiment
 with a new language, and understand the uses of metaprogramming. However, it
 slowed down development significantly, as the language does not have a mature
