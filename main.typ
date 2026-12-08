@@ -161,7 +161,9 @@ difficult. With that said, the network messages portion of the system is
 available as an open source library that is not tied to Steam
 @valve_corporation_gamenetworkingsockets_2026.
 
-The replication system 
+The replication system uses the hash of each properties value to determine if it
+needs replicating, as opposed to a dirty flag, as it is more robust to the
+property being updated. However, it is more expensive to compute. 
 
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
