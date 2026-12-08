@@ -151,19 +151,24 @@ could have been shared, or inherits data that is not used.
 
 Steam networking was chosen for its ease of use, both on the implementation
 side, and for the end user. In comparison to working with raw sockets, the
-per-platform implementation details are abstracted away, and the library handles
-NAT traversal, and optimisations such as Nagle's algorithm, which merges small
-packets together to reduce network congestion @armitage_networking_2006. For the
-end user, it allows them to connect to other players without needing to set up a
-dedicated server, or configure port forwarding on their router. However, the
-lobbying system locks us into the Steam platform, and makes local testing
-difficult. With that said, the network messages portion of the system is
-available as an open source library that is not tied to Steam
-@valve_corporation_gamenetworkingsockets_2026.
+per-platform implementation details are abstracted away, optimisations such as
+Nagle's algorithm, which merges small packets together to reduce network
+congestion @armitage_networking_2006. For the end user, it allows them to
+connect to other players without needing to set up a dedicated server, or
+configure port forwarding on their router. However, the lobbying system locks us
+into the Steam platform, and makes local testing difficult. With that said, the
+network messages portion of the system is available as an open source library
+that is not tied to Steam @valve_corporation_gamenetworkingsockets_2026.
 
 The replication system uses the hash of each properties value to determine if it
 needs replicating, as opposed to a dirty flag, as it is more robust to the
-property being updated. However, it is more expensive to compute. 
+property being updated. However, it is more expensive to compute. Messages
+related to adding and removing entities are sent reliably, meaning they will
+always arrive, and in order. Messages related to updating entity properties are
+sent unreliably, meaning they may be dropped, and may arrive out of order. This
+is acceptable as replication packets are frequent. Interpolation targets the
+value 150ms in the past, as recommended by #cite(<bernier_latency_2001>, form:
+"prose"), as a compromise between latency and smoothness.
 
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
