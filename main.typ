@@ -253,7 +253,7 @@ would track dependencies as well, and take them into account.
 
 Asset loading could be easily multithreaded, as the assets are independent of each other.
 
-Instead of relying solely on Steam for networking, the networking backend should
+Instead of relying solely on Steam for sessions, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
 implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
@@ -267,8 +267,9 @@ their player character. However, this is a security risk, as a malicious client
 could set their position to be anywhere. An initial level of anticheat could be
 implemented by having the host validate the position; it could check the
 difference and validate that the movement is reasonably possible with the
-player's speed. If not, the host could reject the packet, or kick the player.
-
+player's speed, and that it would not involve impossible physics @bethea_server-side_2008. If not, the host could reject the packet, or kick the player.
+#cite(<fung_hack-proof_2006>, form: "prose") discusses more advanced anticheat
+techniques,
 
 TODO: True ECS
 
