@@ -107,7 +107,7 @@ parses C++ header files to generate introspection data for the defined types.
 Jai @thekla_inc_jai_2025 is a programming language designed for game
 development, with powerful metaprogramming abilities @balbaert_way_2026.
 
-
+TODO: "what do these sources reveal about the problem"
 
 = Analysis
 
@@ -127,7 +127,7 @@ addressing the poor developer experience from significant boilerplate.
 The multiplayer functionality should not require complex setup like a dedicated
 server or port forwarding. The replication of entities across clients should be
 automatic, but configurable for each property of an entity. Motion of entities
-should be smooth at 20 network updates per second.
+should have no visible stutter at 20hz network updates.
 
 == Rationale
 
@@ -175,7 +175,7 @@ reflection, but it is harder to match the performance of a systems language.
 
 TODO: Cooking maps from .map format. @hajnoczi_map_2001
 
-#figure(image("TrembleDataFlow.drawio.png", width: 95%), caption: [A data flow diagram for the replication system])
+#figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
 = Reflection
 
@@ -185,7 +185,9 @@ TODO: Compare load times of uncooked assets vs cooked assets (can compare cook
 times to runtime load times, with caveat that cooking is run as bytecode, not
 optimised machine code)
 
-TODO: Show off smooth motion of entities
+TODO: Show off smooth motion of entities. Not fully working, bullets stutter for
+a moment. Could be solved with client-side prediction, right now they simply
+don't move at all until the host gives the update.
 
 TODO: Demonstrate developer experience of adding the jump pad
 
