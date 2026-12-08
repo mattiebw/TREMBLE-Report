@@ -1,14 +1,18 @@
 #import "@preview/lambda-notes:0.1.0": *
 #import "@preview/wordometer:0.1.6": word-count, total-words
 
-#show: word-count
+// Enable word count tracking, and exclude code blocks from the count.
+#show: word-count.with(exclude: raw.where(block: true))
 
+// Use a nice font!
 #set text(font: "Roboto", size: 11pt)
 
+// Add Jai syntax highlighting support
 #show raw.where(lang: "jai"): set raw(
   syntaxes: "Jai.sublime-syntax"
 )
 
+// Title page and global theming
 #show: lambda-notes.with(
   title: align(center)[
     #set text(fill: rgb("#621360")) // The actual hex value of the UoP brand!
