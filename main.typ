@@ -146,12 +146,13 @@ should have no visible stutter at 20hz network updates.
 == Rationale
 
 Compile time cooking to binary formats allows us to optimise the data for
-runtime use; most of the loading is reduced to memory copies instead of parsing.
-For example, we transform mesh files from any given model format into vertex and
-index buffers that can be directly uploaded to the GPU. The downsides of this
-approach is that there is significant upfront work per asset type to implement
-the custom binary format, and that the source data is not available at runtime,
-which can make debugging more difficult.
+runtime use, meaning we load quicker, as we can skip expensive parsing at
+runtime; most of the loading at runtime is therefore reduced to simple memory
+copies. For example, we transform mesh files from any given model format into
+vertex and index buffers using Assimp @gessler_open_2026 that can be directly
+uploaded to the GPU. However, there is significant upfront work per asset type
+to implement the custom binary format, and this means the source data is not
+available at runtime, which can make debugging more difficult.
 
 Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and cache
@@ -165,8 +166,8 @@ data that is not used.
 
 Steam networking was chosen for its ease of use, both on the implementation
 side, and for the end user. In comparison to working with raw sockets, the
-per-platform implementation details are abstracted away, optimisations such as
-Nagle's algorithm, which merges small packets together to reduce network
+per-platform implementation details are abstracted away, as are optimisations
+such as Nagle's algorithm, which merges small packets together to reduce network
 congestion @armitage_networking_2006. For the end user, it allows them to
 connect to other players without needing to set up a dedicated server, or
 configure port forwarding on their router. However, the lobbying system locks us
