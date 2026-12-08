@@ -207,6 +207,14 @@ TODO: Show off smooth motion of entities. Not fully working, bullets stutter for
 a moment. Could be solved with client-side prediction, right now they simply
 don't move at all until the host gives the update.
 
+The reflection system replicates the world state to clients correctly, and
+interpolated properties are correctly smoothed out to avoid any stutter when the
+connection is stable. However, some moving entities stutter when the connection
+is unstable, or during the period after their creation where no interpolation
+data is available. The cause of this is that entities rely entirely on the host
+for their transform data. Client-side prediction of motion could be implemented
+to solve this, but would probably require bespoke code per entity type.
+
 TODO: Demonstrate developer experience of adding the jump pad
 
 == Problems, Limitations, and Edge Cases
