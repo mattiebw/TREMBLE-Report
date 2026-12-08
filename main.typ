@@ -281,7 +281,14 @@ generation. A full entity component system would improve cache locality further,
 by spending more of the cache line on data that is being used by the current
 system.
 
-TODO: Polygonal based maps for more complex levels
+Quake maps are simple to implement, and have mature tooling. However, they are
+not as flexible as modern formats that use regular polygonal meshes to represent
+level geometry. Quake map brushes cannot be concave, for example. Furthermore,
+while computers of the era did not have the processing power to manipulate
+complex meshes in real time, modern computers do; there is no need to save
+brushes as a set of planes. Hammer 2 @valve_corporation_hammer_2015 maintains
+the direct mesh editing workflow of Quake-style editors, but is much more
+flexible.
 
 == Personal Performance
 
