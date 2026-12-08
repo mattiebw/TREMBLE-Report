@@ -155,14 +155,10 @@ to implement the custom binary format, and this means the source data is not
 available at runtime, which can make debugging more difficult.
 
 Entities are stored in bucket arrays - arrays of contiguous memory that are
-allocated in fixed-size buckets, giving them pointer stability and cache
-efficiency. Entities are stored as "fat structs", meaning each entity type has
-all its data stored in a single struct, rather than being split across multiple
-components, as proposed by #cite(<nystrom_game_2014>, form: "prose"). Compared
-to a component-based approach, this provides a simpler implementation, and most
-of the cache locality advantages, but is less flexible, as some entities will be
-forced to reimplement functionality that could have been shared, or inherits
-data that is not used.
+allocated in fixed-size buckets, giving them pointer stability and much better
+cache locality than traditional OOP methods @nystrom_game_2014. Entities are
+stored as "megastructs", meaning each entity type has all its data stored in a
+single struct, rather than being split across multiple components.
 
 Steam networking was chosen for its ease of use, both on the implementation
 side, and for the end user. In comparison to working with raw sockets, the
@@ -297,16 +293,17 @@ player's speed, and that it would not involve impossible physics
 @bethea_server-side_2008. If not, the host could reject the packet, or kick the
 player.
 
-The entity system does not implement a true ECS. Even in this small project, the
-problems of inheritance versus composition are apparent; some entities have to
-reimplement functionality that could have been shared, or inherit data that is
-not used. A true ECS would allow for more flexibility, and would allow for more
-complex entity types to be created without boilerplate. Furthermore, the current
-entity system still uses function pointers for entity behaviour, which is not
-ideal for cache locality. Even in this form, the functions could be resolved to
-static calls using compile time code generation. A full entity component system
-would improve cache locality further, by spending more of the cache line on data
-that is being used by the current system @nystrom_game_2014.
+The entity system does not implement a true ECS. Even in this small project,
+while the entity system has simpler implementation than an ECS, the problems of
+inheritance versus composition are apparent; some entities have to reimplement
+functionality that could have been shared, or inherit data that is not used. A
+true ECS would allow for more flexibility, and would allow for more complex
+entity types to be created without boilerplate. Furthermore, the current entity
+system still uses function pointers for entity behaviour, which is not ideal for
+cache locality. Even in this form, the functions could be resolved to static
+calls using compile time code generation. A full entity component system would
+improve cache locality further, by spending more of the cache line on data that
+is being used by the current system @nystrom_game_2014.
 
 Quake maps are simple to implement, and have mature tooling. However, they are
 not as flexible as modern formats that use regular polygonal meshes to represent
