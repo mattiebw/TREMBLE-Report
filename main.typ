@@ -234,15 +234,12 @@ loading is the current bottleneck, as the texture assets remain in PNG format.
 Overall, the entire set of assets takes about 1.5 seconds to cook, and 50ms to
 load at runtime.
 
-Entities of the same type are stored contiguously in memory. The reflection
-system replicates the world state to clients correctly, and interpolated
-properties are correctly smoothed out to avoid any stutter when the connection
-is stable - this is visible in the accompanying video. However, some moving
-entities stutter when the connection is unstable, or during the period after
-their creation where no interpolation data is available. The cause of this is
-that entities rely entirely on the host for their transform data. Client-side
-prediction of motion could be implemented to solve this, but would probably
-require bespoke code per entity type.
+Entities of the same type are stored contiguously in memory, improving cache
+locality. Iteration is simple, thanks to code generation. Hosting or joining a
+multiplayer session is a one-button process, thanks to Steam integration. The
+reflection system replicates the world state to clients correctly, and
+interpolated properties are correctly smoothed out to avoid any stutter when the
+connection is stable - this is visible in the accompanying video.
 
 To test the developer experience, I implemented a new entity type - a simple
 jump pad. Adding the visual assets was straightforward, and involved simply
@@ -282,6 +279,12 @@ by requesting the hosts time value, and calculating the difference, while
 considering the network latency. This offset is then applied to the clients time
 value when sending replication messages, synchronising the time across the
 network.
+
+Some moving entities stutter when the connection is unstable, or during the
+period after their creation where no interpolation data is available. The cause
+of this is that entities rely entirely on the host for their transform data.
+Client-side prediction of motion @bernier_latency_2001 could be implemented to
+solve this, but would require bespoke code per entity type.
 
 If an unreliable replication packet is dropped, and the value does not
 subsequently change for the host, then the client will never receive the update.
