@@ -147,10 +147,10 @@ should have no visible stutter at 20hz network updates.
 
 == Rationale
 
-Compile time cooking to binary formats allows us to optimise the data for
-runtime use, meaning we load quicker, as we can skip expensive parsing at
+Compile time cooking to binary formats allows for the optimisation of data for
+runtime use, meaning the game loads quicker, as it can skip expensive parsing at
 runtime; most of the loading at runtime is therefore reduced to simple memory
-copies. For example, we transform mesh files from any given model format into
+copies. For example, it transforms mesh files from any given model format into
 vertex and index buffers using Assimp @gessler_open_2026 that can be directly
 uploaded to the GPU, and shaders are compiled to Spir-V bytecode instead of GLSL
 source, skipping GLSL compilation, which is expensive, and can differ between
@@ -199,7 +199,7 @@ represent level geometry as a set of brushes, which are convex polyhedra defined
 by a set of planes, defined by three non-collinear points.
 #cite(<hajnoczi_map_2001>, form: "prose") describes how to convert these brushes
 into a set of regular polygonal meshes, which can be consumed by the GPU for
-rendering. We extend that implementation to split the meshes by material,
+rendering. I extend that implementation to split the meshes by material,
 allowing us to batch draw calls by face texture. Original brush meshes are also
 stored, so Box3D can generate convex hull colliders for them. This demonstrates
 the benefits of pre-computation, as this is an expensive but one-off process.
@@ -225,7 +225,7 @@ interpolated value to use for rendering.
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
 Assets can reference other assets, but the order of loading is random, so the
-system must handle this. We do this by loading all assets in two passes; the
+system must handle this. I do this by loading all assets in two passes; the
 first pass loads all assets, and the second pass resolves any references.
 
 = Reflection
@@ -313,7 +313,7 @@ Instead of relying solely on Steam for sessions, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
 implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
-We could continue to utilise Steam's networking backend, as it is available
+I could continue to utilise Steam's networking backend, as it is available
 separate to the Steamworks SDK as an open source library
 @valve_corporation_gamenetworkingsockets_2026.
 
