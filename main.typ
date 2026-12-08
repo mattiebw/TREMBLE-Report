@@ -216,7 +216,11 @@ by requesting the hosts time value, and calculating the difference, while
 considering the network latency. This offset is then applied to the clients time
 value when sending replication messages.
 
-TODO: Replication desync if unreliable messages are dropped
+If an unreliable replication packet is dropped, and the value does not
+subsequently change for the host, then the client will never receive the update.
+Possible solutions for this include sending a full state update every so often,
+or implementing a lightweight reliable messaging system for replication packets,
+which is what Unreal Engine does @epic_games_networking_2026.
 
 If an asset references another, it is not rebuilt when the referenced asset is,
 as the system only cares if the source file has changed. A more robust solution
