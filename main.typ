@@ -196,7 +196,11 @@ Raw map files represent level geometry as a set of brushes, which are convex
 polyhedra defined by a set of planes. #cite(<hajnoczi_map_2001>, form: "prose")
 describes how to convert these brushes into a set of regular polygonal meshes,
 which can be consumed by the GPU. We extend that implementation to split the
-meshes by material, allowing us to batch draw calls by face texture.
+meshes by material, allowing us to batch draw calls by face texture. Original
+brush meshes are also stored, so Box3D can generate convex hull colliders for
+them.
+
+
 
 Assets can reference other assets, but the order of loading is random, so the
 system must handle this. We do this by loading all assets in two passes; the
