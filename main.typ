@@ -195,6 +195,8 @@ TODO: Compare load times of uncooked assets vs cooked assets (can compare cook
 times to runtime load times, with caveat that cooking is run as bytecode, not
 optimised machine code)
 
+Asset loading time at runtime is very fast compared to the time it takes to process the raw asset data. For example, loading the main map takes 0.3ms, compared to about a second to process the raw .map file. It's important to note that the runtime load time is an optimised machine code binary, while the cooking is run as bytecode. Regardless, the speedup is significant, and the runtime load time is well within the requirements.
+
 TODO: Show off smooth motion of entities. Not fully working, bullets stutter for
 a moment. Could be solved with client-side prediction, right now they simply
 don't move at all until the host gives the update.
