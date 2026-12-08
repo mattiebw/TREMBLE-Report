@@ -166,14 +166,13 @@ forwarding.
 The replication system only sends properties that have changed, to save network
 bandwidth, improving network stability. It uses the hash of each property's
 value to determine if it needs replicating, as opposed to a dirty flag, as it
-detects indirect changes. However, it is more expensive to compute. Messages
-related to adding and removing entities are sent reliably, meaning they will
-always arrive, and in order. Messages related to updating entity properties are
-sent unreliably, meaning they may be dropped, and may arrive out of order. This
-is acceptable as replication packets are frequent. Interpolation targets the
-value 150ms in the past, slightly higher than recommended by
-#cite(<bernier_latency_2001>, form: "prose"), as a compromise between latency
-and smoothness.
+detects indirect changes, although is more expensive to compute. Messages
+related to adding and removing entities are sent reliably, while messages
+related to updating entity properties are sent unreliably, meaning they may be
+dropped, and may arrive out of order. This is acceptable as replication packets
+are frequent. Interpolation targets the value 150ms in the past, slightly higher
+than recommended by #cite(<bernier_latency_2001>, form: "prose"), as a
+compromise between latency and smoothness.
 
 Jai @thekla_inc_jai_2026 was chosen for implementation due to its powerful
 metaprogramming functionality, suitability for data-oriented programming, and a
@@ -184,7 +183,7 @@ add code at compile-time. Additionally, it is not yet implemented by MSVC
 implement a complex custom parser like UHT, or resorted to a more manual
 approach like macros or a separate entity definition format, which would not
 have met my requirements for developer experience. Languages like C\# have
-reflection, but it is harder to match the performance of a systems language.
+reflection, but it is harder to match the performance of a systems language @pereira_ranking_2021.
 
 == Implementation
 
@@ -237,9 +236,8 @@ Overall, the entire set of assets takes about 1.5 seconds to cook, and 50ms to
 load at runtime.
 
 Entities of the same type are stored contiguously in memory, improving cache
-locality. Hosting or joining a multiplayer session is a one-button process,
-thanks to Steam integration. The reflection system replicates the world state to
-clients correctly, and interpolated properties are correctly smoothed out to
+locality. The reflection system replicates the world state to
+clients, with only changed data sent; clients send \~2kb/s during movement, and 0kb/s when idle. Interpolated properties are correctly smoothed out to
 avoid any stutter when the connection is stable - this is visible in the
 accompanying video.
 
