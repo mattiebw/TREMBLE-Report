@@ -293,13 +293,6 @@ entity system uses function pointers for entity behaviour, hurting cache
 locality. The functions could be resolved to static calls using compile-time
 code generation.
 
-Quake maps are simple to implement, and have mature tooling, but are not as
-flexible as modern formats that use polygonal meshes to represent level
-geometry. Quake map brushes cannot be concave, for example. Furthermore, while
-computers of the era did not have the processing power to manipulate complex
-meshes in real time, modern computers do; there is no need to save brushes as a
-set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
-
 == Personal Performance
 
 The artefact mostly met the requirements I set, and I gained understanding of
