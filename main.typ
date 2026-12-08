@@ -150,9 +150,9 @@ runtime use, meaning we load quicker, as we can skip expensive parsing at
 runtime; most of the loading at runtime is therefore reduced to simple memory
 copies. For example, we transform mesh files from any given model format into
 vertex and index buffers using Assimp @gessler_open_2026 that can be directly
-uploaded to the GPU. However, there is significant upfront work per asset type
-to implement the custom binary format, and this means the source data is not
-available at runtime, which can make debugging more difficult.
+uploaded to the GPU, and shaders are compiled to Spir-V bytecode instead of GLSL
+source, skipping GLSL compilation, which is expensive, and can differ between
+GPU drivers @kessenich_introduction_2015.
 
 Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and much better
@@ -247,6 +247,10 @@ JumpPadEntity :: struct @Entity
 
 == Problems, Limitations, and Edge Cases
 
+Asset cooking works well, but there is significant upfront work per asset type
+to implement the custom binary format, and this means the source data is not
+available at runtime, which can make debugging more difficult.
+
 Depending on Steam for networking made testing difficult, as each client
 requires an instance of Steam with a different account logged in, so two clients
 running on the same machine cannot connect to each other. I was able to mitigate
@@ -258,7 +262,8 @@ timekeeping, which caused interpolation timestamps to be multiple days off. This
 was mitigated by constantly calculating the time offset between the two systems
 by requesting the hosts time value, and calculating the difference, while
 considering the network latency. This offset is then applied to the clients time
-value when sending replication messages.
+value when sending replication messages, synchronising the time across the
+network.
 
 If an unreliable replication packet is dropped, and the value does not
 subsequently change for the host, then the client will never receive the update.
