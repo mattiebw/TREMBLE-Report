@@ -131,7 +131,13 @@ should be smooth at 20 network updates per second.
 
 == Rationale
 
-TODO: 
+Compile time cooking to binary formats allows us to optimise the data for
+runtime use; most of the loading is reduced to memory copies instead of parsing.
+For example, we transform mesh files from any given model format into vertex and
+index buffers that can be directly uploaded to the GPU. The downsides of this
+approach is that there is significant upfront work per asset type to implement
+the custom binary format, and that the source data is not available at runtime,
+which can make debugging more difficult.
 
 Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and cache
