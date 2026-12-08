@@ -214,9 +214,13 @@ is that entities rely entirely on the host for their transform data. Client-side
 prediction of motion could be implemented to solve this, but would probably
 require bespoke code per entity type.
 
-TODO: Demonstrate developer experience of adding the jump pad
-
-
+To test the developer experience, I implemented a new entity type - a simple
+jump pad. Adding the visual assets was straightforward, and involved simply
+copying the source files into the Content folder. Defining the entity and its
+properties was simply creating a struct in the source code, and it's properties
+were correctly exposed to the level editor, and replicated to clients. Overall,
+I believe the goal was met; adding a new entity type was simple, and required no
+boilerplate code.
 
 == Problems, Limitations, and Edge Cases
 
