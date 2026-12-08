@@ -362,13 +362,20 @@ a more time planning the architecture of the artefact in the future.
 The decision to use Jai as the implementation language allowed me to experiment
 with a new language, and understand the uses of metaprogramming. However, it
 slowed down development significantly, as the language does not have a mature
-ecosystem (I had to write bindings for Box3D myself).
+ecosystem (I had to write bindings for Box3D myself), lacks a comprehensive
+standard library, and has limited documentation.
 
 = Conclusion
 
-TREMBLE demonstrates that metaprogramming, compile time reflection, and
-data-oriented design can be used to implement a performant game, but with
-minimal repetitive code.
+TREMBLE demonstrates that metaprogramming, compile time reflection, offline
+processing, and data-oriented design can be used to implement a performant game
+in respect to load and runtime, but with minimal repetitive code. Testing
+demonstrated that the artefact met the requirements initially set out were
+largely met, and that the artefact is a good starting point for future
+development to address limitations such as unreliable replication, client-side
+authority and prediction, and a more flexible entity system. Overall, I have
+gained valuable practical experience in designing, implementing, and evaluating
+game systems.
 
 = Bibliography
 
