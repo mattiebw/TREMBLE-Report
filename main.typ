@@ -136,16 +136,16 @@ addressing the poor developer experience from significant boilerplate.
 The multiplayer functionality should not require complex setup like a dedicated
 server or port forwarding. The replication of entities across clients should be
 automatic, but configurable for each property of an entity. Motion of entities
-should have no visible stutter at 20hz network updates.
+should have no visible stutter at 20Hz network updates.
 
 == Rationale
 
-compile-time cooking to binary formats allows for the optimisation of data for
+Compile-time cooking to binary formats allows for the optimisation of data for
 runtime use, meaning the game loads quicker, as most of the loading at runtime
 is reduced to simple memory copies. For example, it transforms mesh files from
 any given model format into vertex and index buffers using Assimp
 @gessler_open_2026 that can be directly uploaded to the GPU, and shaders are
-compiled to Spir-V bytecode instead of GLSL source, skipping GLSL compilation,
+compiled to SPIR-V bytecode instead of GLSL source, skipping GLSL compilation,
 which is expensive, and can differ between GPU drivers
 @kessenich_introduction_2015.
 
@@ -177,29 +177,29 @@ have introspection features as of C++26, they are not as extensive as Jai's, as
 there is no way to add code at compile-time, and it is not yet implemented by
 MSVC @cppreferencecom_contributors_c26_2026. I would either have had to
 implement a complex custom parser like UHT, or resorted to a manual approach
-like separate a entity definition format, which would not have met my
+like a separate entity definition format, which would not have met my
 requirements for developer experience.
 
 == Implementation
 
-Raw map files generated represent level geometry as a set of brushes, which are
-convex polyhedra defined by a set of planes. #cite(<hajnoczi_map_2001>, form:
-"prose") describes how to convert these brushes into a set of regular polygonal
-meshes; I extend that implementation to split the meshes by material, allowing
-us to batch draw calls by face texture. Original brush meshes are also stored,
-so Box3D can generate convex hull colliders. This demonstrates the benefits of
+Raw map files represent level geometry as a set of brushes, which are convex
+polyhedra defined by a set of planes. #cite(<hajnoczi_map_2001>, form: "prose")
+describes how to convert these brushes into a set of regular polygonal meshes; I
+extend that implementation to split the meshes by material, draw calls can be
+batched by face texture. Original brush meshes are also stored, so Box3D can
+generate convex hull colliders. This demonstrates the benefits of
 pre-computation, as this is an expensive but one-off process.
 
 Compile-time AST inspection is used to discover all entity and packet types; it
-loops over all struct definitions and looks for those with the `\@Entity` and
-`\@Packet` tags. The `#insert` directive - which adds string literals to the
+loops over all struct definitions and looks for those with the `@Entity` and
+`@Packet` tags. The `#insert` directive - which adds string literals to the
 program as code - is used to add generated code for the entity and replication
 systems, including entity storage, and network-stable identifiers. The same
 reflected data is used to generate the entity definition file for the level
 editor using string templates and basic replace procedures.
 
 The main game loop runs as fast as possible, and updates subsystems like input,
-entities, and rendering. Separately, replication runs at a fixed 20hz. Network
+entities, and rendering. Separately, replication runs at a fixed 20Hz. Network
 messages are polled every frame; when one is received, the packet ID is decoded
 with generated code, and routed to the appropriate handler, which must be
 defined or else a compile-time error is generated. Interpolated property updates
@@ -273,15 +273,16 @@ The session backend should be abstracted, allowing for other backends than
 Steam, such as a custom TCP/UDP implementation (which could allow for easier
 local testing through a loopback connection).
 
-The replication system allows properties to be `@OwnerAuth`, which means the client
-that owns the entity can set the value of the property, and the host will accept
-it. This allows clients to move their player, but a malicious client could set
-their position to be anywhere. An initial cheat prevention have the host
-validate the position; they could check the difference and validate that the
-movement is reasonably possible with the player's speed, and that it would not
-involve impossible physics @bethea_server-side_2008. Client-side prediction of
-motion @bernier_latency_2001 could solve most stutter; future directions include
-designing an implementation that maintains the low-boilerplate requirement.
+The replication system allows properties to be `@OwnerAuth`, which means the
+client that owns the entity can set the value of the property, and the host will
+accept it. This allows clients to move their player, but a malicious client
+could set their position to be anywhere. An initial cheat prevention may have
+the host validate the position; they could check the difference and validate
+that the movement is reasonably possible with the player's speed, and that it
+would not involve impossible physics @bethea_server-side_2008. Client-side
+prediction of motion @bernier_latency_2001 could solve most stutter; future
+directions include designing an implementation that maintains the
+low-boilerplate requirement.
 
 Even in this small project, while the entity system has simpler implementation
 than an ECS, the problems of inheritance versus composition are apparent; some
@@ -293,6 +294,10 @@ entity system uses function pointers for entity behaviour, hurting cache
 locality. The functions could be resolved to static calls using compile-time
 code generation.
 
+Quake map format cannot have concave geometry; modern editors like Hammer 2
+@valve_corporation_hammer_2015 represent geometry as regular polygonal meshes
+instead, while maintaining high iteration speed.
+
 == Personal Performance
 
 The artefact mostly met the requirements I set, and I gained understanding of
@@ -302,8 +307,8 @@ modern languages.
 The learning curve of using a new language meant I made architectural decisions
 that led to technical debt that I did not have time to address; multiple
 reflection and serialisation systems exist, and global state is used, with some
-code using up to 5 levels of indirection. With this in mind, I would also spend
-a more time planning the architecture of the artefact in the future.
+code using up to 5 levels of indirection. I would spend more time planning the
+architecture of the artefact in the future.
 
 The decision to use Jai as the implementation language allowed me to experiment
 with a new language, and understand the uses of metaprogramming. However, it
@@ -319,8 +324,7 @@ in respect to load and runtime, but with minimal repetitive code. Testing
 demonstrated that the artefact largely met the requirements initially set out,
 and that the artefact is a good starting point for future development to address
 limitations such as unreliable replication, client-side authority and
-prediction, and a more flexible entity system. Overall, I have gained valuable
-practical experience in designing, implementing, and evaluating game systems.
+prediction, and a more flexible entity system.
 
 = References
 
