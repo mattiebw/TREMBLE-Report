@@ -77,8 +77,8 @@ shouldn't involve writing code. The tooling for creating them should exist
 outside of the game's codebase.
 
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
-file format for representing game levels @robert_yang_map_2024, as well as the
-FGD file format @robert_yang_fgd_nodate, for representing what entity types
+file format for representing game levels @yang_map_2024, as well as the
+FGD file format @yang_fgd_nodate, for representing what entity types
 exist, and the data they have. The formats are generalised enough that they saw
 continued use, including support for modern game engines like Godot
 @crawford_funcgodot_2026 and editors such as TrenchBroom
@@ -94,7 +94,7 @@ form: "prose") discuss an alternative approach; entity data is instead stored in
 contiguous arrays, with entities being represented as indices into these arrays.
 This maximises cache density, massively improving throughput during iteration
 for entity updating and rendering; #cite(<sahan_comparative_2026>, form:
-"prose") shows a 37x speedup in Godot.
+"prose") show a 37x speedup in Godot.
 
 Multiplayer networking is a complex problem; at the lowest level, the game
 interacts directly with network sockets, and sends and receives raw packets
@@ -182,7 +182,7 @@ value 150ms in the past, slightly higher than recommended by
 #cite(<bernier_latency_2001>, form: "prose"), as a compromise between latency
 and smoothness.
 
-Jai @thekla_inc_jai_2025 was chosen for implementation due to its powerful
+Jai @thekla_inc_jai_2026 was chosen for implementation due to its powerful
 metaprogramming functionality, suitability for data-oriented programming, and a
 genuine interest in trying out the language. While C++ does have introspection
 features as of C++26, they are not as extensive as Jai's, as there is no way to
@@ -378,7 +378,13 @@ limitations such as unreliable replication, client-side authority and
 prediction, and a more flexible entity system. Overall, I have gained valuable
 practical experience in designing, implementing, and evaluating game systems.
 
-= Bibliography
+= References
 
 // Disable title on the bibliography as it does not correctly increment the chapter counter.
-#bibliography("refs.bib", full: false, style: "apa", title: none)
+// Also, remove the trailing comma from citations - this is a known bug, apparently!
+#{
+  show regex("\(\d{4}[a-z]?,\s*\)"): it => {
+    it.text.replace(regex(",\s*\)"), ")")
+  }
+  bibliography("refs.bib", full: false, style: "apa", title: none)
+}
