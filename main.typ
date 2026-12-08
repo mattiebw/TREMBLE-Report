@@ -237,11 +237,11 @@ Overall, the entire set of assets takes about 1.5 seconds to cook, and 50ms to
 load at runtime.
 
 Entities of the same type are stored contiguously in memory, improving cache
-locality. Iteration is simple, thanks to code generation. Hosting or joining a
-multiplayer session is a one-button process, thanks to Steam integration. The
-reflection system replicates the world state to clients correctly, and
-interpolated properties are correctly smoothed out to avoid any stutter when the
-connection is stable - this is visible in the accompanying video.
+locality. Hosting or joining a multiplayer session is a one-button process,
+thanks to Steam integration. The reflection system replicates the world state to
+clients correctly, and interpolated properties are correctly smoothed out to
+avoid any stutter when the connection is stable - this is visible in the
+accompanying video.
 
 To test the developer experience, I implemented a new entity type: a simple
 jump pad. Adding the visual assets was straightforward, and involved simply
