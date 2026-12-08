@@ -71,8 +71,7 @@ FGD file format @robert_yang_fgd_nodate, for representing what entity types
 exist, and the data they have. The formats are generalised enough that they saw
 continued use, including support for modern game engines like Godot
 @crawford_funcgodot_2026 and editors such as TrenchBroom
-@duske_trenchbroom_2026. Utilising this format would allow us to leverage
-existing tooling.
+@duske_trenchbroom_2026.
 
 One common implementation of an entity system is heavy polymorphism, where there
 is a base entity class that all entities inherit from @gregory_game_2018, and
@@ -149,7 +148,17 @@ compared to an OOP approach. However, it is less flexible than a component-based
 approach, as some entities will be forced to reimplement functionality that
 could have been shared, or inherits data that is not used.
 
-Steam networking was chosen for its ease of use, both on the implementation side, and for the end user. 
+Steam networking was chosen for its ease of use, both on the implementation
+side, and for the end user. In comparison to working with raw sockets, the
+per-platform implementation details are abstracted away, and the library handles
+NAT traversal, and optimisations such as Nagle's algorithm, which merges small
+packets together to reduce network congestion @armitage_networking_2006. For the
+end user, it allows them to connect to other players without needing to set up a
+dedicated server, or configure port forwarding on their router. However, the
+lobbying system locks us into the Steam platform, and makes local testing
+difficult. With that said, the network messages portion of the system is
+available as an open source library that is not tied to Steam
+@valve_corporation_gamenetworkingsockets_2026.
 
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
