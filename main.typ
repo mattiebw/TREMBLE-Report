@@ -236,18 +236,18 @@ Overall, the entire set of assets takes about 1.5 seconds to cook, and 50ms to
 load at runtime.
 
 Entities of the same type are stored contiguously in memory, improving cache
-locality. The reflection system replicates the world state to
-clients, with only changed data sent; clients send \~2kb/s during movement, and 0kb/s when idle. Interpolated properties are correctly smoothed out to
-avoid any stutter when the connection is stable - this is visible in the
-accompanying video.
+locality. The reflection system replicates the world state to clients, with only
+changed data sent; clients send \~2kb/s during movement, and 0kb/s when idle.
+Interpolated properties are correctly smoothed out to avoid any stutter when the
+connection is stable, visible in the accompanying video.
 
-To test the developer experience, I implemented a new entity type: a simple
-jump pad. Adding the visual assets was straightforward, and involved simply
-copying the source files into the Content folder. Defining the entity and its
-properties was simply creating a struct in the source code, and its properties
-were correctly exposed to the level editor, and replicated to clients. Overall,
-I believe the goal was met; adding a new entity type with reflection support was
-simple, and required no boilerplate code:
+To test the developer experience, I implemented a new entity type: a simple jump
+pad. Adding the visual assets only involved copying the source files into the
+Content folder. Defining the entity and its properties involved creating a
+struct in the source code, and its properties were correctly exposed to the
+level editor, and replicated to clients. Overall, I believe the goal was met;
+adding a new entity type with reflection support was simple, and required no
+boilerplate code:
 
 ```jai
 JumpPadEntity :: struct @Entity
@@ -273,19 +273,15 @@ this by running a second instance in a virtual machine, but this limited
 performance, as the VM didn't have access to the GPU.
 
 When testing replication on a VM, I found that the systems differed in their
-timekeeping, which caused interpolation timestamps to be multiple days off. This
-was mitigated by constantly calculating the time offset between the two systems
-by requesting the host's time value, and calculating the difference, while
-considering the network latency. This offset is then applied to the client's time
-value when sending replication messages, synchronising the time across the
-network.
+timekeeping, causing interpolation timestamps to be offset. Therefore, once a
+second, the game calculates the time offset between the two systems by
+requesting the host's time value and calculating the difference, while
+considering the network latency. This offset is applied to replication
+timestamps, synchronising them across the network.
 
 Some moving entities stutter when the connection is unstable, or during the
-period after their creation where no interpolation data is available. The cause
-of this is that entities rely entirely on the host for their transform data.
-Client-side prediction of motion @bernier_latency_2001 could be implemented to
-solve this; it would be interesting to explore implementing this in a way that
-maintains the low-boilerplate requirement - prediction could be another flag that could be set on a per-entity basis.
+period after their creation where no interpolation data is available, as
+entities rely entirely on the host for their transform data.
 
 If an unreliable replication packet is dropped, and the value does not
 subsequently change for the host, then the client will never receive the update.
@@ -293,13 +289,10 @@ Possible solutions for this include sending a full state update every so often,
 or implementing a lightweight reliable messaging system for replication packets,
 which is what Unreal Engine does @epic_games_networking_2026.
 
-If an asset references another, it is not rebuilt when the referenced asset is,
-as the system only cares if the source file has changed. A more robust solution
-would track dependencies as well, and take them into account.
-
 == Alternatives, Improvements, and Future Directions
 
-Asset loading could be easily multithreaded, as the assets are independent of each other.
+Asset loading could be easily multithreaded, as the assets are independent of
+each other.
 
 Instead of relying solely on Steam for sessions, the networking backend should
 be abstracted, allowing for other backends such as a custom TCP/UDP
@@ -319,6 +312,11 @@ difference and validate that the movement is reasonably possible with the
 player's speed, and that it would not involve impossible physics
 @bethea_server-side_2008. If not, the host could reject the packet, or kick the
 player.
+
+Client-side prediction of motion @bernier_latency_2001 could be implemented to
+solve most stutter; future directions include implementing this in a way that
+maintains the low-boilerplate requirement. Prediction could be another flag set
+on a per-property basis.
 
 The entity system does not implement a true ECS. Even in this small project,
 while the entity system has simpler implementation than an ECS, the problems of
