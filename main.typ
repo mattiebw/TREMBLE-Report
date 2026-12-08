@@ -157,6 +157,8 @@ reflection, but it is harder to match the performance of a systems language.
 
 TODO: Cooking maps from .map format. @hajnoczi_map_2001
 
+#figure(image("TrembleDataFlow.drawio.png", width: 95%), caption: [A data flow diagram for the replication system])
+
 = Reflection
 
 == Behaviour and Results
