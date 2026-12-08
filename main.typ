@@ -241,7 +241,7 @@ reflection system replicates the world state to clients correctly, and
 interpolated properties are correctly smoothed out to avoid any stutter when the
 connection is stable - this is visible in the accompanying video.
 
-To test the developer experience, I implemented a new entity type - a simple
+To test the developer experience, I implemented a new entity type: a simple
 jump pad. Adding the visual assets was straightforward, and involved simply
 copying the source files into the Content folder. Defining the entity and its
 properties was simply creating a struct in the source code, and its properties
@@ -284,7 +284,8 @@ Some moving entities stutter when the connection is unstable, or during the
 period after their creation where no interpolation data is available. The cause
 of this is that entities rely entirely on the host for their transform data.
 Client-side prediction of motion @bernier_latency_2001 could be implemented to
-solve this, but would require bespoke code per entity type.
+solve this; it would be interesting to explore implementing this in a way that
+maintains the low-boilerplate requirement - prediction could be another flag that could be set on a per-entity basis.
 
 If an unreliable replication packet is dropped, and the value does not
 subsequently change for the host, then the client will never receive the update.
