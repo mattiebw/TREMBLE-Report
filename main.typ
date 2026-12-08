@@ -76,9 +76,9 @@ shouldn't involve writing code.
 
 With Quake, #cite(<id_software_quake_1996>, form: "prose") introduced the .map
 file format for representing game levels @yang_map_2024, and the FGD file format
-@yang_fgd_nodate for representing entity types; the formats saw continued use,
-including support for modern game engines like Godot @crawford_funcgodot_2026
-and editors such as TrenchBroom @duske_trenchbroom_2026.
+@yang_fgd_nodate for representing entity types; the formats are still supported
+by modern game engines like Godot @crawford_funcgodot_2026 and editors such as
+TrenchBroom @duske_trenchbroom_2026.
 
 One common implementation of an entity system is an array of heap-allocated
 polymorphic objects @gregory_game_2018. However, as entities are not
@@ -155,13 +155,11 @@ cache locality than traditional OOP methods @nystrom_game_2014. Entities are
 stored as "megastructs", meaning each entity type has all its data stored in a
 single struct, rather than being split across multiple components.
 
-Steam networking was chosen for its ease of use, both on the implementation
-side, and for the end user. In comparison to working with raw sockets, the
-per-platform implementation details are abstracted away, as are optimisations
-such as Nagle's algorithm, which merges small packets together to reduce network
-congestion @armitage_networking_2006. It allows end users to connect to other
-players without needing to set up a dedicated server, or configure port
-forwarding.
+In comparison to working with raw sockets, Steam networking abstracts away the
+per-platform implementation details, and optimisations such as Nagle's
+algorithm, which merges small packets together to reduce network congestion
+@armitage_networking_2006. It allows end users to connect to other players
+without needing to set up a dedicated server, or configure port forwarding.
 
 The replication system uses the hash of each property's value to determine if it
 needs replicating, saving network bandwidth. This is beneficial over a dirty
@@ -176,13 +174,11 @@ between latency and smoothness.
 Jai @thekla_inc_jai_2026 was chosen due to its powerful metaprogramming
 functionality, and suitability for data-oriented programming. While C++ does
 have introspection features as of C++26, they are not as extensive as Jai's, as
-there is no way to add code at compile-time. Additionally, it is not yet
-implemented by MSVC @cppreferencecom_contributors_c26_2026. With C++, I would
-either have had to implement a complex custom parser like UHT, or resorted to a
-more manual approach like macros or a separate entity definition format, which
-would not have met my requirements for developer experience. Languages like C\#
-have reflection, but it is harder to match the performance of a systems language
-@pereira_ranking_2021.
+there is no way to add code at compile-time, and it is not yet implemented by
+MSVC @cppreferencecom_contributors_c26_2026. I would either have had to
+implement a complex custom parser like UHT, or resorted to a manual approach
+like separate a entity definition format, which would not have met my
+requirements for developer experience.
 
 == Implementation
 
@@ -246,18 +242,7 @@ Content folder. Defining the entity and its properties involved creating a
 struct in the source code, and its properties were correctly exposed to the
 level editor, and replicated to clients. Overall, I believe the goal was met;
 adding a new entity type with reflection support was simple, and required no
-boilerplate code:
-
-```jai
-JumpPadEntity :: struct @Entity
-{
-    using #as primEntity: PrimitiveEntity;
-
-    model:     Asset_Ref(ModelAsset);          @Replicated
-    materials: [..]Asset_Ref(MaterialAsset);   @Replicated
-    force:     float32 = 25;                   @Replicated
-}
-```
+boilerplate code.
 
 == Problems, Limitations, and Edge Cases
 
