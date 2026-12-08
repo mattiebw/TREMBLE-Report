@@ -163,27 +163,26 @@ congestion @armitage_networking_2006. It allows end users to connect to other
 players without needing to set up a dedicated server, or configure port
 forwarding.
 
-The replication system only sends properties that have changed, to save network
-bandwidth, improving network stability. It uses the hash of each property's
-value to determine if it needs replicating, as opposed to a dirty flag, as it
-detects indirect changes, although is more expensive to compute. Messages
-related to adding and removing entities are sent reliably, while messages
-related to updating entity properties are sent unreliably, meaning they may be
-dropped, and may arrive out of order. This is acceptable as replication packets
-are frequent. Interpolation targets the value 150ms in the past, slightly higher
-than recommended by #cite(<bernier_latency_2001>, form: "prose"), as a
-compromise between latency and smoothness.
+The replication system uses the hash of each property's value to determine if it
+needs replicating, saving network bandwidth. This is beneficial over a dirty
+flag as it detects indirect changes, although is more expensive to compute.
+Messages for adding and removing entities are sent reliably, while messages for
+updating entity properties are sent unreliably, meaning they may be dropped, and
+may arrive out of order. This is acceptable as replication packets are frequent.
+Interpolation targets the value 150ms in the past, slightly higher than
+recommended by #cite(<bernier_latency_2001>, form: "prose"), as a compromise
+between latency and smoothness.
 
-Jai @thekla_inc_jai_2026 was chosen for implementation due to its powerful
-metaprogramming functionality, suitability for data-oriented programming, and a
-genuine interest in trying out the language. While C++ does have introspection
-features as of C++26, they are not as extensive as Jai's, as there is no way to
-add code at compile-time. Additionally, it is not yet implemented by MSVC
-@cppreferencecom_contributors_c26_2026. With C++, I would either have had to
-implement a complex custom parser like UHT, or resorted to a more manual
-approach like macros or a separate entity definition format, which would not
-have met my requirements for developer experience. Languages like C\# have
-reflection, but it is harder to match the performance of a systems language @pereira_ranking_2021.
+Jai @thekla_inc_jai_2026 was chosen due to its powerful metaprogramming
+functionality, and suitability for data-oriented programming. While C++ does
+have introspection features as of C++26, they are not as extensive as Jai's, as
+there is no way to add code at compile-time. Additionally, it is not yet
+implemented by MSVC @cppreferencecom_contributors_c26_2026. With C++, I would
+either have had to implement a complex custom parser like UHT, or resorted to a
+more manual approach like macros or a separate entity definition format, which
+would not have met my requirements for developer experience. Languages like C\#
+have reflection, but it is harder to match the performance of a systems language
+@pereira_ranking_2021.
 
 == Implementation
 
@@ -291,24 +290,19 @@ which is what Unreal Engine does @epic_games_networking_2026.
 
 == Alternatives, Improvements, and Future Directions
 
-Asset loading could be easily multithreaded, as the assets are independent of
-each other.
-
 The session backend should be abstracted, allowing for other backends than
 Steam, such as a custom TCP/UDP implementation (which could allow for easier
-local testing through a loopback connection), or platforms like Epic Online
-Services @epic_games_epic_2026.
+local testing through a loopback connection).
 
-The replication system allows some properties to be OwnerAuth, which means the
-client that owns the entity can set the value of the property, and the host will
-accept it. This allows clients to move their player, but a malicious client
-could set their position to be anywhere. An initial cheat prevention have the
-host validate the position; they could check the difference and validate that
-the movement is reasonably possible with the player's speed, and that it would
-not involve impossible physics @bethea_server-side_2008. Client-side prediction
-of motion @bernier_latency_2001 could solve most stutter; future directions
-include designing an implementation that maintains the low-boilerplate
-requirement.
+The replication system allows properties to be `@OwnerAuth`, which means the client
+that owns the entity can set the value of the property, and the host will accept
+it. This allows clients to move their player, but a malicious client could set
+their position to be anywhere. An initial cheat prevention have the host
+validate the position; they could check the difference and validate that the
+movement is reasonably possible with the player's speed, and that it would not
+involve impossible physics @bethea_server-side_2008. Client-side prediction of
+motion @bernier_latency_2001 could solve most stutter; future directions include
+designing an implementation that maintains the low-boilerplate requirement.
 
 Even in this small project, while the entity system has simpler implementation
 than an ECS, the problems of inheritance versus composition are apparent; some
@@ -320,18 +314,18 @@ entity system uses function pointers for entity behaviour, hurting cache
 locality. The functions could be resolved to static calls using compile-time
 code generation.
 
-Quake maps are simple to implement, and have mature tooling. However, they are
-not as flexible as modern formats that use regular polygonal meshes to represent
-level geometry. Quake map brushes cannot be concave, for example. Furthermore,
-while computers of the era did not have the processing power to manipulate
-complex meshes in real time, modern computers do; there is no need to save
-brushes as a set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
+Quake maps are simple to implement, and have mature tooling, but are not as
+flexible as modern formats that use polygonal meshes to represent level
+geometry. Quake map brushes cannot be concave, for example. Furthermore, while
+computers of the era did not have the processing power to manipulate complex
+meshes in real time, modern computers do; there is no need to save brushes as a
+set of planes, as shown by Hammer 2 @valve_corporation_hammer_2015.
 
 == Personal Performance
 
-The artefact did largely meet the requirements I set, and I gained understanding
-of the uses of metaprogramming, which is a powerful tool that is emphasised in
-most modern languages.
+The artefact mostly met the requirements I set, and I gained understanding of
+the uses of metaprogramming, which is a powerful tool that is emphasised in most
+modern languages.
 
 The learning curve of using a new language meant I made architectural decisions
 that led to technical debt that I did not have time to address; multiple
