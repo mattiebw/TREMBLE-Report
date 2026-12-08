@@ -116,7 +116,7 @@ TODO: "what do these sources reveal about the problem"
 Adding a new asset should be as simple as adding a new source file to the
 Content folder. The system should then cook the assets to a runtime format only
 if they have changed, improving compile times, and the game should load them
-quickly at runtime.
+quickly at runtime - double digit milliseconds at most.
 
 The entity system must be cache efficient, and allow for easy iteration over all
 entities, addressing poor runtime performance. Adding new entity types should be
@@ -143,7 +143,7 @@ Entities are stored in bucket arrays - arrays of contiguous memory that are
 allocated in fixed-size buckets, giving them pointer stability and cache
 efficiency. Entities are stored as "fat structs", meaning each entity type has
 all its data stored in a single struct, rather than being split across multiple
-components, as recommended by #cite(<nystrom_game_2014>, form: "prose"). This
+components, as proposed by #cite(<nystrom_game_2014>, form: "prose"). This
 allows us simpler implementation, and most of the cache locality advantages
 compared to an OOP approach. However, it is less flexible than a component-based
 approach, as some entities will be forced to reimplement functionality that
@@ -164,7 +164,8 @@ available as an open source library that is not tied to Steam
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
 in trying out the language. While C++ does have introspection features as of
-C++26, they are not yet implemented by MSVC
+C++26, they are not as extensive as Jai's, as there is no way to add code at
+compile time. Additionally, it is not yet implemented by MSVC
 @cppreferencecom_contributors_c26_2026. With C++, I would either have had to
 implement a complex custom parser like UHT, or resorted to a more manual
 approach like macros or a separate entity definition format, which would not
