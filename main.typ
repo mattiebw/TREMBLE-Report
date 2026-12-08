@@ -269,17 +269,32 @@ player's speed, and that it would not involve impossible physics
 @bethea_server-side_2008. If not, the host could reject the packet, or kick the
 player.
 
-TODO: True ECS
-
-
+The entity system in the game works well, but it does not implement a true ECS.
+Even in this small project, the problems of inheritance versus composition are
+apparent; some entities have to reimplement functionality that could have been
+shared, or inherit data that is not used. A true ECS would allow for more
+flexibility, and would allow for more complex entity types to be created without
+boilerplate. Furthermore, the current entity system still uses function pointers
+for entity behaviour, which is not ideal for cache locality. Even in this form,
+the functions could be resolved to static calls using compile-time code
+generation. A full entity component system would improve cache locality further,
+by spending more of the cache line on data that is being used by the current
+system.
 
 TODO: Polygonal based maps for more complex levels
 
 == Personal Performance
 
-TODO: Jai was interesting but lacks ecosystem and docs
+TODO: Need more here.
+
+The decision to use Jai as the implementation language allowed me to experiment
+with a new language, and understand the uses of metaprogramming. However, it
+slowed down development significantly, as the language does not have a mature
+ecosystem (I had to write bindings for Box3D myself).
 
 = Conclusion
+
+TODO: Conclude.
 
 = Bibliography
 
