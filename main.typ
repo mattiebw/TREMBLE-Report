@@ -189,6 +189,8 @@ Assets can reference other assets, but the order of loading is random, so the
 system must be handle this. We do this by loading all assets in two passes; the
 first pass loads all assets, and the second pass resolves any references.
 
+The below diagram shows the flow of data through the replication system.
+
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption: [A data flow diagram for the replication system])
 
 = Reflection
@@ -257,6 +259,8 @@ implementation (which could allow for easier local testing using a loopback
 connection), or other platforms like Epic Online Services @epic_games_epic_2026.
 
 TODO: No anticheat, describe basic anticheat based on research
+
+
 
 TODO: True ECS
 
