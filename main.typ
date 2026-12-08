@@ -161,6 +161,8 @@ difficult. With that said, the network messages portion of the system is
 available as an open source library that is not tied to Steam
 @valve_corporation_gamenetworkingsockets_2026.
 
+The replication system 
+
 Jai was chosen for implementation due to its powerful metaprogramming
 functionality, suitability for data-oriented programming, and a genuine interest
 in trying out the language. While C++ does have introspection features as of
@@ -201,6 +203,8 @@ this by running a second instance in a virtual machine, but this limited
 performance, as the VM didn't have access to the GPU.
 
 TODO: Clock desync
+
+TODO: Replication desync if unreliable messages are dropped
 
 If an asset references another, it is not rebuilt when the referenced asset is,
 as the system only cares if the source file has changed. A more robust solution
