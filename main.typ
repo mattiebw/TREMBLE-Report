@@ -174,10 +174,10 @@ between latency and smoothness.
 Jai @thekla_inc_jai_2026 was chosen due to its powerful metaprogramming
 functionality, and suitability for data-oriented programming. While C++ does
 have introspection features as of C++26, they are not as extensive as Jai's, as
-there is no way to add code at compile-time, and it is not yet implemented by
-MSVC @cppreferencecom_contributors_c26_2026. I would either have had to
-implement a complex custom parser like UHT, or resorted to a manual approach
-like a separate entity definition format, which would not have met my
+there is no way to add code at compile-time, and reflection is not yet
+implemented by MSVC @cppreferencecom_contributors_c26_2026. I would either have
+had to implement a complex custom parser like UHT, or resorted to a manual
+approach like a separate entity definition format, which would not have met my
 requirements for developer experience.
 
 == Implementation
@@ -316,13 +316,13 @@ standard library, and has limited documentation.
 
 = Conclusion
 
-TREMBLE demonstrates that metaprogramming, compile-time reflection, offline
-processing, and data-oriented design can be used to implement a performant game
-in respect to load and runtime, but with minimal repetitive code. Testing
-demonstrated that the artefact largely met the requirements initially set out,
-and that the artefact is a good starting point for future development to address
-limitations such as unreliable replication, client-side authority and
-prediction, and a more flexible entity system.
+TREMBLE demonstrates that metaprogramming, offline processing, and data-oriented
+design can be used to implement a performant game in respect to load and
+runtime, but with minimal boilerplate code. Testing demonstrated that the
+artefact largely met the requirements initially set out, and that the artefact
+is a good starting point for future development to address limitations such as
+unreliable replication, client-side authority and prediction, and a more
+flexible entity system.
 
 = References
 
