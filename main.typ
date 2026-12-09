@@ -322,7 +322,8 @@ runtime, but with minimal boilerplate code. Testing demonstrated that the
 artefact largely met the requirements initially set out, and that the artefact
 is a good starting point for future development to address limitations such as
 unreliable replication, client-side authority and prediction, and a more
-flexible entity system.
+flexible entity system. I learned to spend more time architecting complex
+systems before implementation.
 
 = References
 
