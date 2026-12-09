@@ -100,7 +100,7 @@ infrastructure for establishing P2P sessions between players, and sending
 messages between players.
 
 Sending messages is only part of the problem; the game must also determine what
-data to send, and to who. Unreal Engine implements a sophisticated system: the
+data to send, and to whom. Unreal Engine implements a sophisticated system: the
 engine introspects the objects at compile time, and automatically generates code
 to replicate their state over the network @epic_games_networking_2026.
 
@@ -185,7 +185,7 @@ requirements for developer experience.
 Raw map files represent level geometry as a set of brushes, which are convex
 polyhedra defined by a set of planes. #cite(<hajnoczi_map_2001>, form: "prose")
 describes how to convert these brushes into a set of regular polygonal meshes; I
-extend that implementation to split the meshes by material, draw calls can be
+extend that implementation to split the meshes by material, so draw calls can be
 batched by face texture. Original brush meshes are also stored, so Box3D can
 generate convex hull colliders. This demonstrates the benefits of
 pre-computation, as this is an expensive but one-off process.
@@ -205,7 +205,7 @@ with generated code, and routed to the appropriate handler, which must be
 defined or else a compile-time error is generated. Interpolated property updates
 have their value and timestamp added to a small ring buffer of past values,
 which is queried every frame to determine the interpolated value to use for
-rendering.
+rendering (Figure 1).
 
 #figure(image("TrembleDataFlow.drawio.png", width: 100%), caption:
 [A data flow diagram for the replication system])
@@ -269,7 +269,7 @@ which is what Unreal Engine does @epic_games_networking_2026.
 
 == Alternatives, Improvements, and Future Directions
 
-The session backend should be abstracted, allowing for other backends than
+The session backend should be abstracted, allowing for backends other than
 Steam, such as a custom TCP/UDP implementation (which could allow for easier
 local testing through a loopback connection).
 
@@ -277,12 +277,11 @@ The replication system allows properties to be `@OwnerAuth`, which means the
 client that owns the entity can set the value of the property, and the host will
 accept it. This allows clients to move their player, but a malicious client
 could set their position to be anywhere. An initial cheat prevention may have
-the host validate the position; they could check the difference and validate
-that the movement is reasonably possible with the player's speed, and that it
-would not involve impossible physics @bethea_server-side_2008. Client-side
-prediction of motion @bernier_latency_2001 could solve most stutter; future
-directions include designing an implementation that maintains the
-low-boilerplate requirement.
+the host validate the position; it could check the delta and validate that the
+movement is reasonably possible with the player's speed, and that it would not
+involve impossible physics @bethea_server-side_2008. Client-side prediction of
+motion @bernier_latency_2001 could solve most stutter; future directions include
+designing an implementation that maintains the low-boilerplate requirement.
 
 Even in this small project, while the entity system has simpler implementation
 than an ECS, the problems of inheritance versus composition are apparent; some
@@ -301,8 +300,7 @@ instead, while maintaining high iteration speed.
 == Personal Performance
 
 The artefact mostly met the requirements I set, and I gained understanding of
-the uses of metaprogramming, which is a powerful tool that is emphasised in most
-modern languages.
+the uses of metaprogramming.
 
 The learning curve of using a new language meant I made architectural decisions
 that led to technical debt that I did not have time to address; multiple
